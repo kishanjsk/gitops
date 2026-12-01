@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinOpsAid owner journal</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d1d1b;--muted:#5f5d57;--line:#e3dfd6;--accent:#b4501c;--link:#1f4fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#201f1c;--ink:#f1efe9;--muted:#b4b0a6;--line:#34322d;--accent:#f08a4b;--link:#8fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px;z-index:1}
+.wrap{max-width:980px;margin:0 auto}h1{font-size:20px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}nav button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:999px;padding:6px 14px;cursor:pointer}nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:hover{border-color:var(--ink)}nav button:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+main{padding:16px}.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.row h3{font-size:15px;margin:2px 0 6px}.row p{margin:4px 0}.meta,.where{color:var(--muted);font-size:13px}code{font-size:13px}
+.kind{font-weight:600}.open{color:var(--accent);font-weight:600}.answer{border-left:3px solid var(--accent);padding-left:8px}
+[hidden]{display:none!important}</style></head><body>
+<header><div class="wrap"><h1>FinOpsAid owner journal</h1><div class="sub">Built Nov 30, 2026 6:41 PM UTC · newest first</div>
+<nav role="tablist"><button role="tab" data-tab="instructions">Your instructions (0)</button>
+<button role="tab" data-tab="todos">Your to-dos (0)</button><button role="tab" data-tab="pages">Page journal (0)</button></nav>
+<input type="search" id="q" placeholder="Search the journal" aria-label="Search the journal"></div></header>
+<main class="wrap"><section data-panel="instructions"></section><section data-panel="todos"><p>Nothing waiting on you.</p></section>
+<section data-panel="pages"></section></main>
+<script>
+const q=document.getElementById('q');
+function state(){const h=new URLSearchParams(location.hash.slice(1));return{tab:h.get('tab')||'instructions',q:h.get('q')||''}}
+function apply(){const s=state();q.value=s.q;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===s.tab));
+document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden=p.dataset.panel!==s.tab;
+p.querySelectorAll('.row').forEach(r=>r.hidden=!!s.q&&!r.dataset.text.includes(s.q.toLowerCase()))})}
+function go(tab,qq){const h=new URLSearchParams();h.set('tab',tab);if(qq)h.set('q',qq);history.pushState(null,'','#'+h);apply()}
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab,q.value));
+q.oninput=()=>{const h=new URLSearchParams();h.set('tab',state().tab);if(q.value)h.set('q',q.value);history.replaceState(null,'','#'+h);apply()};
+addEventListener('popstate',apply);apply();
+</script></body></html>

@@ -1,0 +1,114 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "GROWTH_PROJECT=\"$CLAUDE_PROJECT_DIR\" \"${GROWTH_KIT:-/mnt/c/Kishan/Project/SpaceO/growth-ops-kit}/growth\" hook stop",
+            "statusMessage": "Checking every owner message is logged and every rule has its check"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "GROWTH_PROJECT=\"$CLAUDE_PROJECT_DIR\" \"${GROWTH_KIT:-/mnt/c/Kishan/Project/SpaceO/growth-ops-kit}/growth\" hook stage",
+            "statusMessage": "Re-reading the page checkpoints"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "padding": 0,
+    "command": "GROWTH_PROJECT=\"$CLAUDE_PROJECT_DIR\" \"${GROWTH_KIT:-/mnt/c/Kishan/Project/SpaceO/growth-ops-kit}/growth\" statusline",
+    "refreshInterval": 30
+  },
+  "permissions": {
+    "allow": [
+      "Bash(growth *)",
+      "Bash(growth)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git branch --list*)",
+      "Bash(git branch --show-current*)",
+      "Bash(git worktree list*)",
+      "Bash(git rev-parse*)",
+      "Bash(git remote -v*)",
+      "Bash(growth approve *)",
+      "Bash(*/growth approve *)",
+      "Bash(growth approvals *)",
+      "Bash(*/growth approvals *)",
+      "Bash(growth wizard confirm *)",
+      "Bash(*/growth wizard confirm *)",
+      "Bash(growth tasks answer *)",
+      "Bash(*/growth tasks answer *)",
+      "Bash(growth journal answer *)",
+      "Bash(*/growth journal answer *)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git * push*)",
+      "Bash(env git*)",
+      "Bash(command git*)",
+      "Bash(git merge* main*)",
+      "Bash(git merge main*)",
+      "Bash(git branch -f*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -d*)",
+      "Bash(git branch -m*)",
+      "Bash(git branch -M*)",
+      "Bash(git branch -c*)",
+      "Bash(git branch -C*)",
+      "Bash(git branch --force*)",
+      "Bash(git branch --delete*)",
+      "Bash(git branch --move*)",
+      "Bash(git update-ref*)",
+      "Bash(git * update-ref*)",
+      "Bash(git symbolic-ref*)",
+      "Bash(*core.hooksPath*)",
+      "Bash(*core.hookspath*)",
+      "Bash(*--no-verify*)",
+      "Bash(git commit -n*)",
+      "Bash(git * --output*)",
+      "Bash(git *--ext-diff*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf ..*)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(rm -fr *)",
+      "Bash(rm *.git/hooks*)",
+      "Bash(rm *.claude*)",
+      "Bash(growth install_hooks remove*)",
+      "Bash(*/growth install_hooks remove*)",
+      "Bash(growth install-hooks remove*)",
+      "Bash(*/growth install-hooks remove*)",
+      "Edit(**/.claude/settings.json)",
+      "Edit(**/.claude/settings.local.json)",
+      "Edit(**/growth.json)",
+      "Edit(**/setup-state.json)",
+      "Edit(**/setup-answers.json)",
+      "Edit(**/approvals.jsonl)",
+      "Edit(**/docs/tasks.json)",
+      "Edit(**/journal/**)",
+      "Edit(**/state/**)",
+      "Edit(**/research/*-record.json)",
+      "Edit(**/.git/hooks/**)",
+      "Edit(**/.githooks/**)",
+      "Edit(//mnt/c/Kishan/Project/SpaceO/growth-ops-kit/**)",
+      "Read(~/.config/growth-ops-kit/**)",
+      "Edit(~/.config/growth-ops-kit/**)",
+      "WebFetch(domain:finopsaid.com)",
+      "Bash(curl*finopsaid.com*)",
+      "Bash(wget*finopsaid.com*)"
+    ]
+  }
+}

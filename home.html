@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Apply the saved (or OS) theme before first paint so there's no light/dark flash.
+         Mirrors the logic in src/theme.tsx; keep the storage key ('finops-theme') in sync. -->
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem("finops-theme");
+          var t = p === "light" || p === "dark"
+            ? p
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <!-- Google Consent Mode v2 — default every storage type to "denied" BEFORE any Google tag loads,
+         so GA4 (see src/analytics/ga.ts) sets no cookies until the visitor accepts. CookieHub below,
+         with Google consent mode enabled in its dashboard, flips these to "granted" via
+         gtag('consent','update',…) once consent is given. Must stay above the app bundle. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+    </script>
+    <title>FinOpsAid — GitHub Copilot &amp; Actions Cost Analytics</title>
+    <meta name="description" content="Track the GitHub spend no one is metering — Copilot seats, AI credits, Actions, Codespaces &amp; storage, attributed to teams, forecast and reconciled against your real bill." />
+    <link rel="canonical" href="https://finopsaid.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0A0E12" />
+    <meta name="author" content="FinOpsAid" />
+    <meta name="keywords" content="GitHub FinOps, Copilot cost, GitHub Actions cost, Copilot analytics, GitHub billing, Codespaces cost, cloud cost optimization, engineering spend" />
+
+    <!-- Favicons (files live in /public and are copied to the site root at build) -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack, Discord). Scrapers don't run JS, so these
+         static tags — with ABSOLUTE image/URL — are what every shared link shows for the whole SPA. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FinOpsAid" />
+    <meta property="og:title" content="FinOpsAid · The GitHub spend no one is metering" />
+    <meta property="og:description" content="Copilot seats, AI credits, Actions minutes, Codespaces &amp; storage — snapshotted nightly, attributed to teams, forecast, and reconciled against your real bill." />
+    <meta property="og:url" content="https://finopsaid.com/" />
+    <meta property="og:image" content="https://finopsaid.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://finopsaid.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="FinOpsAid GitOps Console — GitHub Copilot and Actions cost analytics" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X large-image card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FinOpsAid · The GitHub spend no one is metering" />
+    <meta name="twitter:description" content="Copilot seats, AI credits, Actions minutes, Codespaces &amp; storage — snapshotted nightly, attributed to teams, forecast, and reconciled against your real bill." />
+    <meta name="twitter:image" content="https://finopsaid.com/og-image.png" />
+    <meta name="twitter:image:alt" content="FinOpsAid GitOps Console — GitHub Copilot and Actions cost analytics" />
+
+    <!-- Structured data (@graph): Organization + WebSite strengthen the entity/knowledge graph (helps
+         Google + AI answer engines); SoftwareApplication drives product rich results; FAQPage exposes
+         the pricing Q&A. Update SoftwareApplication `offers` when billing goes live.
+
+         This block is the fallback for any route the prerenderer does NOT emit — every prerendered
+         page (marketing routes and blog posts) replaces it wholesale with its own @graph, so the
+         FAQPage below does not leak onto pages that have no FAQ. The pricing Q&A now also sits on a
+         crawlable /pricing/ URL, and blog posts carry their own FAQPage built from their
+         "Frequently asked questions" section — see scripts/prerender.mjs. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://finopsaid.com/#organization","name":"FinOpsAid","alternateName":"FinOps Aid","url":"https://finopsaid.com/","logo":"https://finopsaid.com/apple-touch-icon.png","image":"https://finopsaid.com/og-image.png","email":"info.finopsaid@gmail.com","description":"FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"info.finopsaid@gmail.com","url":"https://finopsaid.com/pricing/","availableLanguage":"en"}},{"@type":"WebSite","@id":"https://finopsaid.com/#website","url":"https://finopsaid.com/","name":"FinOpsAid","publisher":{"@id":"https://finopsaid.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://finopsaid.com/#app","name":"FinOpsAid","url":"https://finopsaid.com/","applicationCategory":"BusinessApplication","applicationSubCategory":"FinOps / Cloud Cost Management","operatingSystem":"Web","description":"FinOpsAid meters GitHub spend — Copilot seats, AI credits, Actions minutes, Codespaces and storage — attributing it to teams, forecasting it, and reconciling every usage signal against the billed dollars.","image":"https://finopsaid.com/og-image.png","publisher":{"@id":"https://finopsaid.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free during beta"}}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load the app-UI font sheet WITHOUT blocking first paint: fetch it as a preload, then flip it to a
+         stylesheet on load. `display=swap` (in the URL) means text shows in the system fallback immediately
+         and swaps to Inter when ready, so the LCP hero never waits on the network for fonts. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
+    </noscript>
+    <!-- Plausible Analytics — cookieless, no PII, GDPR/DPDP-clean. Fires on the initial load, which
+         carries the LinkedIn ?utm_content=<post> query string, so each post's clicks are attributed
+         automatically (Dashboard filter: UTM Content). Swap to Fathom by replacing this one tag. -->
+    <script defer data-domain="finopsaid.com" src="https://plausible.io/js/script.js"></script>
+    <!-- CookieHub CMP — renders the consent banner and, with Google consent mode enabled in the
+         CookieHub dashboard (Settings → Google consent mode), emits the gtag('consent','update',…)
+         signals that gate the GA4 tag set up above / in src/analytics/ga.ts.
+
+         LOADED LATE ON PURPOSE. Even as `async`, the CDN script fetched during page load stole
+         bandwidth and main-thread time from the LCP hero (PageSpeed showed the banner painting
+         ~6s in on mobile). We now inject it only AFTER `load` fires, then on the first idle slot
+         (or ~2.5s, whichever comes first) — or immediately on the first real user interaction,
+         so someone who wants to answer the banner never waits for the timer. Consent still
+         defaults to "denied" above, so nothing is stored before the banner appears. -->
+    <script>
+      (function () {
+        var CDN = "https://cdn.cookiehub.eu/c2/1f377688.js";
+        var started = false;
+
+        function inject() {
+          if (started) return;
+          started = true;
+          cleanup();
+          // Warm the TLS handshake a beat before the script request itself.
+          var pre = document.createElement("link");
+          pre.rel = "preconnect";
+          pre.href = "https://cdn.cookiehub.eu";
+          pre.crossOrigin = "";
+          document.head.appendChild(pre);
+
+          var s = document.createElement("script");
+          s.src = CDN;
+          s.async = true;
+          s.onload = function () {
+            if (!window.cookiehub) return;
+            // Publish CookieHub's analytics answer for tags that aren't driven by Google consent
+            // mode. GA4 needs nothing here (CookieHub emits gtag('consent','update',…) itself);
+            // Microsoft Clarity does — see src/analytics/clarity.ts. We expose BOTH a value and an
+            // event because this script is injected lazily and may settle either before or after
+            // the app bundle boots: the value covers "consent already decided", the event covers
+            // "decided later", and a revoke mid-session lands on the event too.
+            // NOTE: "analytics" is CookieHub's default category id — verify it still matches the
+            // category list in the CookieHub dashboard if categories are ever renamed there.
+            var sync = function () {
+              var granted = false;
+              try {
+                granted = window.cookiehub.hasConsented("analytics") === true;
+              } catch (e) {
+                /* CookieHub not ready or category missing — stay denied */
+              }
+              window.__finopsConsent = { analytics: granted };
+              window.dispatchEvent(
+                new CustomEvent("finops:consent", { detail: { analytics: granted } })
+              );
+            };
+            window.cookiehub.load({
+              onInitialise: sync,
+              onAllow: sync,
+              onRevoke: sync,
+              onStatusChange: sync,
+            });
+          };
+          document.head.appendChild(s);
+        }
+
+        var EVENTS = ["pointerdown", "keydown", "touchstart", "scroll", "wheel"];
+        function cleanup() {
+          for (var i = 0; i < EVENTS.length; i++) {
+            window.removeEventListener(EVENTS[i], inject, true);
+          }
+        }
+        for (var i = 0; i < EVENTS.length; i++) {
+          window.addEventListener(EVENTS[i], inject, { capture: true, once: true, passive: true });
+        }
+
+        function schedule() {
+          if (window.requestIdleCallback) requestIdleCallback(inject, { timeout: 2500 });
+          else setTimeout(inject, 2500);
+        }
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-B_QbD2RN.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-BKxBUkny.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CoOiM-K7.css">
+  </head>
+  <body>
+    <div id="root"><div class="mk"><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+.mk{
+  --ink:#0A0E12; --ink-2:#0C1218; --panel:#121A22; --panel-2:#0F161D;
+  --hair:#1E2A34; --hair-2:#27343F;
+  --phosphor:#E9EFF3; --mute:#8A99A6; --faint:#586675;
+  --signal:#F5A524; --signal-weak:rgba(245,165,36,.12);
+  --billed:#2BD4A8; --billed-weak:rgba(43,212,168,.12);
+  --leak:#FF5D45; --leak-weak:rgba(255,93,69,.12);
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --body:"Inter",system-ui,sans-serif;
+  --maxw:1180px;
+  --pad:clamp(20px,5vw,40px);
+  height:100vh; overflow-y:auto; overflow-x:hidden; scroll-behavior:smooth;
+  background:var(--ink); color:var(--phosphor);
+  font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    linear-gradient(var(--ink-2) 0 0),
+    radial-gradient(120% 80% at 80% -10%, rgba(245,165,36,.05), transparent 60%),
+    radial-gradient(120% 80% at 0% 0%, rgba(43,212,168,.04), transparent 55%);
+}
+.mk *{box-sizing:border-box}
+.mk a{color:inherit;text-decoration:none;cursor:pointer}
+.mk .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mk .tnum{font-variant-numeric:tabular-nums}
+.mk .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.mk .band{padding-block:clamp(40px,5vw,72px)}
+.mk .eyebrow{font-family:var(--mono); font-size:.7rem; font-weight:600; letter-spacing:.32em; text-transform:uppercase; color:var(--signal); margin:0 0 18px; display:flex; align-items:center; gap:10px;}
+.mk .eyebrow::before{content:"";width:22px;height:1px;background:var(--signal);opacity:.7}
+.mk .eyebrow.is-billed{color:var(--billed)} .mk .eyebrow.is-billed::before{background:var(--billed)}
+.mk .eyebrow.is-mute{color:var(--mute)} .mk .eyebrow.is-mute::before{background:var(--faint)}
+.mk h2.head{font-family:var(--display); font-weight:600; font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; max-width:18ch;}
+.mk .lede{color:var(--mute);font-size:1.06rem;max-width:54ch;margin:0}
+.mk .nav{position:sticky; top:0; z-index:50; border-bottom:1px solid var(--hair); background:color-mix(in srgb,var(--ink) 78%,transparent); backdrop-filter:saturate(140%) blur(10px);}
+.mk .nav__in{display:flex;align-items:center;gap:18px;height:64px}
+.mk .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:.86rem;letter-spacing:.02em}
+.mk .brand__gh{display:inline-flex;color:var(--phosphor)}
+.mk .brand small{color:var(--faint);font-weight:400}
+.mk .nav__links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:.9rem;color:var(--mute)}
+.mk .nav__links a:hover{color:var(--phosphor)}
+.mk .nav__cta{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.02em; color:var(--ink);background:var(--signal);padding:9px 15px;border-radius:8px; box-shadow:0 0 0 1px rgba(245,165,36,.4),0 8px 24px -8px rgba(245,165,36,.6); transition:transform .15s ease, box-shadow .15s ease;}
+.mk .nav__cta:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(245,165,36,.6),0 12px 30px -8px rgba(245,165,36,.7);color:var(--ink)}
+@media(max-width:780px){.mk .nav__links a:not(.nav__cta){display:none}}
+.mk .hero{position:relative}
+.mk .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center; padding-block:clamp(56px,8vw,104px);}
+.mk .hero h1{font-family:var(--display);font-weight:600; font-size:clamp(2.6rem,6.4vw,4.7rem);line-height:.98;letter-spacing:-.035em; margin:0;}
+/* The category kicker now sits inside the h1, so it has to opt out of the display-type inheritance
+   (huge size, tight line-height, negative tracking) that the h1 sets for the creative line. */
+.mk .hero h1 .eyebrow{font-size:.7rem;line-height:1.4;}
+.mk .hero h1 .meter-word{position:relative;white-space:nowrap;color:var(--signal)}
+.mk .hero h1 .meter-word::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em; background:linear-gradient(90deg,var(--signal),transparent);opacity:.55;border-radius:2px;}
+.mk .hero .lede{margin-top:24px}
+.mk .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.mk .btn{font-family:var(--mono);font-size:.86rem;font-weight:600;letter-spacing:.01em; display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:10px; transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease;}
+.mk .btn--primary{background:var(--signal);color:var(--ink);box-shadow:0 10px 30px -10px rgba(245,165,36,.7)}
+.mk .btn--primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(245,165,36,.85);color:var(--ink)}
+.mk .btn--ghost{border:1px solid var(--hair-2);color:var(--phosphor)}
+.mk .btn--ghost:hover{border-color:var(--billed);color:var(--billed)}
+.mk .btn .arrow{transition:transform .18s ease}
+.mk .btn--primary:hover .arrow{transform:translateX(3px)}
+.mk .ticker{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:40px 0 0;padding:18px 0 0; border-top:1px solid var(--hair);font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--faint);}
+.mk .ticker li{display:flex;align-items:center;gap:9px}
+.mk .ticker li::before{content:"▸";color:var(--billed)}
+.mk .meter{position:relative;border:1px solid var(--hair-2);border-radius:18px; background:linear-gradient(180deg,var(--panel),var(--panel-2)); padding:24px 24px 20px;overflow:hidden; box-shadow:0 40px 80px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);}
+.mk .meter::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5; background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px); background-size:34px 34px;mask:radial-gradient(120% 90% at 70% 10%,#000,transparent 78%);}
+.mk .meter__head{position:relative;display:flex;align-items:center;justify-content:space-between; font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);}
+.mk .live{display:inline-flex;align-items:center;gap:7px;color:var(--signal)}
+.mk .live .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:mk-pulse 1.8s ease-out infinite}
+@keyframes mk-pulse{0%{box-shadow:0 0 0 0 rgba(245,165,36,.5)}100%{box-shadow:0 0 0 9px rgba(245,165,36,0)}}
+.mk .meter__gross{position:relative;font-family:var(--mono);font-weight:700; font-size:clamp(2.6rem,7vw,4.2rem);letter-spacing:-.02em;line-height:1;margin:14px 0 2px; font-variant-numeric:tabular-nums;}
+.mk .meter__sub{position:relative;font-family:var(--mono);font-size:.72rem;color:var(--mute);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.mk .meter__sub .up{color:var(--signal)}
+.mk .signal-wrap{position:relative;height:64px;margin:16px -6px 14px;overflow:hidden}
+.mk .signal-svg{position:absolute;top:0;left:0;height:100%;width:200%;will-change:transform;animation:mk-slide 9s linear infinite}
+@keyframes mk-slide{to{transform:translateX(-50%)}}
+.mk .signal-base{position:absolute;left:0;right:0;bottom:18px;height:1px;background:var(--hair-2)}
+.mk .meter__split{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.mk .cell{border:1px solid var(--hair);border-radius:11px;padding:12px 13px;background:rgba(0,0,0,.18)}
+.mk .cell__k{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.mk .cell__v{font-family:var(--mono);font-weight:700;font-size:1.5rem;margin-top:6px;line-height:1}
+.mk .cell--signal .cell__v{color:var(--signal)} .mk .cell--billed{border-color:rgba(43,212,168,.35)} .mk .cell--billed .cell__v{color:var(--billed)}
+.mk .cell__n{font-size:.68rem;color:var(--faint);margin-top:5px;font-family:var(--mono)}
+.mk .meter__foot{position:relative;margin-top:14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:var(--faint);display:flex;align-items:center;gap:8px}
+.mk .meter__foot::before{content:"";width:14px;height:1px;background:var(--faint)}
+@media(max-width:880px){.mk .hero__grid{grid-template-columns:1fr}.mk .meter{order:-1}}
+.mk .trace{height:46px;width:100%;display:block;overflow:hidden;border-block:1px solid var(--hair);background:var(--ink-2)}
+.mk .trace svg{height:100%;width:200%;animation:mk-slide 14s linear infinite;display:block}
+.mk .leaks .head{max-width:20ch}
+.mk .ledger{margin-top:42px;border-top:1px solid var(--hair-2)}
+.mk .row{display:grid;grid-template-columns:160px 1fr auto;gap:28px;align-items:center; padding:26px 4px;border-bottom:1px solid var(--hair); transition:background .2s ease;}
+.mk .row:hover{background:rgba(255,255,255,.015)}
+.mk .row__code{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--signal);display:flex;flex-direction:column;gap:6px}
+.mk .row__code .tag{display:inline-flex;align-items:center;gap:8px}
+.mk .row__code .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.mk .row__code small{color:var(--faint);letter-spacing:.04em;font-size:.64rem}
+.mk .row__claim{font-size:1.04rem;color:var(--phosphor);max-width:60ch}
+.mk .row__claim b{color:#fff}
+.mk .row__metric{font-family:var(--mono);font-weight:700;font-size:1.7rem;text-align:right;line-height:1;white-space:nowrap}
+.mk .row__metric small{display:block;font-size:.6rem;font-weight:500;letter-spacing:.12em;color:var(--faint);margin-top:7px;text-transform:uppercase}
+.mk .row--burn .row__code{color:var(--leak)} .mk .row--burn .row__metric{color:var(--leak)}
+.mk .row--drift .row__code{color:var(--billed)} .mk .row--drift .row__metric{color:var(--billed)}
+@media(max-width:760px){.mk .row{grid-template-columns:1fr;gap:12px;padding:22px 2px}.mk .row__metric{text-align:left}.mk .row__metric small{display:inline;margin-left:8px}}
+.mk .reconcile{background:linear-gradient(180deg,transparent,rgba(43,212,168,.03),transparent)}
+.mk .recon__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:center}
+.mk .recon__statement{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.18;letter-spacing:-.015em;margin:14px 0 0}
+.mk .recon__statement .sig{color:var(--signal)} .mk .recon__statement .bil{color:var(--billed)}
+.mk .recon__note{color:var(--mute);margin-top:22px;max-width:52ch}
+.mk .recon__note code{font-family:var(--mono);font-size:.86em;background:var(--signal-weak);color:var(--signal);padding:1px 6px;border-radius:5px}
+.mk .scope{border:1px solid var(--hair-2);border-radius:16px;background:var(--panel-2);padding:22px;font-family:var(--mono);}
+.mk .scope__t{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.mk .scope__bar{display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:16px}
+.mk .scope__bar .b{flex:1;border-radius:4px 4px 0 0;background:var(--billed-weak);border:1px solid rgba(43,212,168,.35);position:relative}
+.mk .scope__bar .b i{position:absolute;left:0;right:0;bottom:0;background:var(--billed);border-radius:3px 3px 0 0;opacity:.85}
+.mk .scope__legend{display:flex;flex-direction:column;gap:9px;font-size:.72rem;color:var(--mute)}
+.mk .scope__legend span{display:flex;align-items:center;gap:9px}
+.mk .swatch{width:16px;height:3px;border-radius:2px}
+.mk .swatch--sig{background:var(--signal)} .mk .swatch--bil{background:var(--billed)}
+@media(max-width:820px){.mk .recon__grid{grid-template-columns:1fr}}
+.mk .pipe{margin-top:46px;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.mk .stage{position:relative;padding:24px 22px 24px 0}
+.mk .stage:not(:last-child)::after{content:"";position:absolute;top:34px;right:14px;width:14px;height:1px;background:var(--hair-2)}
+.mk .stage__n{font-family:var(--mono);font-size:.72rem;color:var(--signal);letter-spacing:.1em}
+.mk .stage__t{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:14px 0 8px;letter-spacing:-.01em}
+.mk .stage__d{font-size:.86rem;color:var(--mute);line-height:1.5}
+.mk .stage__d em{color:var(--billed);font-style:normal}
+@media(max-width:900px){.mk .pipe{grid-template-columns:1fr 1fr}.mk .stage::after{display:none}}
+@media(max-width:520px){.mk .pipe{grid-template-columns:1fr}}
+.mk .guard{border:1px solid var(--hair-2);border-radius:18px;background:var(--panel-2);padding:clamp(26px,4vw,42px);margin-top:8px}
+.mk .guard__lead{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.7rem);letter-spacing:-.01em;margin:0 0 24px;max-width:30ch}
+.mk .guard__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mk .guard__item{border-top:1px solid var(--hair-2);padding-top:16px}
+.mk .guard__k{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--billed);margin-bottom:9px}
+.mk .guard__v{font-size:.92rem;color:var(--mute);line-height:1.5}
+.mk .guard__v em{color:var(--billed);font-style:normal}
+/* #guides reuses the guard grid as a link list — the only additions are affordance + hover. */
+.mk a.guard__item{display:block;transition:border-color .15s ease}
+.mk a.guard__item:hover{border-top-color:var(--signal)}
+.mk a.guard__item:hover .guard__k{color:var(--signal)}
+@media(max-width:820px){.mk .guard__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.mk .guard__grid{grid-template-columns:1fr}}
+.mk .cta-band{text-align:center}
+.mk .cta-band h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1;margin:18px auto 0;max-width:16ch}
+.mk .cta-band .lede{margin:22px auto 34px}
+.mk .cta-band .cta-row{justify-content:center}
+.mk .showcase .head{max-width:24ch}
+.mk .shots{margin-top:46px;display:grid;gap:20px}
+.mk .shots__two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.mk .shots__masonry{columns:2;column-gap:20px}
+.mk .shots__masonry .shot{break-inside:avoid;margin:0 0 20px}
+@media(max-width:820px){.mk .shots__masonry{columns:1}}
+.mk .shot{margin:0;border:1px solid var(--hair-2);border-radius:16px;background:var(--panel-2);overflow:hidden;box-shadow:0 30px 70px -42px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03)}
+.mk .shot img{display:block;width:100%;height:auto}
+.mk .shot__scroll{overflow-x:auto}
+.mk .shot__scroll img{min-width:680px}
+.mk .shot__cap{font-size:.9rem;color:var(--mute);line-height:1.55;padding:14px 18px;border-top:1px solid var(--hair)}
+.mk .shot__cap b{color:var(--phosphor);font-weight:600}
+@media(max-width:820px){.mk .shots__two{grid-template-columns:1fr}}
+.mk .foot{border-top:1px solid var(--hair);padding-block:40px;color:var(--faint);font-size:.82rem}
+.mk .foot__in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.mk .foot__links{display:flex;gap:22px;font-family:var(--mono);font-size:.76rem}
+.mk .foot__links a:hover{color:var(--phosphor)}
+.mk .rise{opacity:.001;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.mk .rise.in{opacity:1;transform:none}
+.mk :where(a,button):focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.mk *{animation:none!important;transition:none!important}.mk .rise{opacity:1;transform:none}.mk{scroll-behavior:auto}}
+</style><header class="nav"><style>
+.mk .nav__burger{display:none}
+.mk .nav__menu{display:none}
+.mk .nav__secondary{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--mute);transition:color .15s ease}
+.mk .nav__secondary:hover{color:var(--signal)}
+@media(max-width:1040px){
+  .mk .nav__links{display:none}
+  .mk .nav__burger{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:42px;height:42px;padding:0;border-radius:10px;border:1px solid var(--hair-2);background:var(--panel-2);color:var(--phosphor);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+  .mk .nav__burger:hover{border-color:var(--signal);color:var(--signal)}
+  .mk .nav__menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:color-mix(in srgb,var(--ink) 95%,transparent);backdrop-filter:saturate(140%) blur(12px);padding:8px var(--pad) 18px;box-shadow:0 26px 44px -22px rgba(0,0,0,.75);animation:mkMenuIn .16s ease}
+  .mk .nav__menu a{padding:13px 4px;font-size:1rem;color:var(--mute);border-bottom:1px solid var(--hair)}
+  .mk .nav__menu a:hover,.mk .nav__menu a[aria-current]{color:var(--phosphor)}
+  .mk .nav__menu .nav__menu-cta{margin-top:14px;text-align:center;border-bottom:0;border-radius:10px;padding:13px 15px;color:var(--ink);box-shadow:0 8px 24px -8px rgba(245,165,36,.6)}
+}
+@keyframes mkMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mk .nav__menu{animation:none}}
+</style><div class="wrap nav__in"><a class="brand" href="/"><span class="brand__gh"><svg width="24" height="24" viewBox="0 0 64 64" role="img" aria-label="FinOpsAid"><defs><linearGradient id="R5i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141d26"></stop><stop offset="1" stop-color="#0A0E12"></stop></linearGradient></defs><rect x="0" y="0" width="64" height="64" rx="15" fill="url(#R5i)"></rect><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#F5A524" stroke-opacity="0.55" stroke-width="1.5"></rect><g transform="translate(14 14) scale(2.25)"><path fill="#F5A524" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></g></svg></span>FinOpsAid<small>/copilot-analytics</small></a><nav class="nav__links"><a href="/solutions/">Guides</a><a href="/overview">Demo</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="#leaks">Where it leaks</a><a href="#pipeline">How it meters</a><a class="nav__secondary" href="#">Log in</a><a class="nav__cta" href="#">Try with your org</a></nav><button type="button" class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mk-mobile-menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"></path></svg></button></div></header><main id="top"><section class="hero"><div class="wrap hero__grid"><div class="hero__lead"><h1><span class="eyebrow">GitHub FinOps &amp; Copilot Cost Management</span> <!-- -->The GitHub spend<br/>no one is <span class="meter-word">metering</span>.</h1><p class="lede">FinOpsAid helps engineering and finance teams measure, attribute, forecast and optimize GitHub spend — Copilot seats, AI credits, Actions minutes, Codespaces, storage and self-hosted runner fleets. Snapshotted nightly, attributed to teams, and reconciled against the bill: the telemetry GitHub throws away in 100 days, kept and turned into dollars.</p><div class="cta-row"><a class="btn btn--primary" href="#">See the demo <span class="arrow">→</span></a><a class="btn btn--ghost" href="#">Log in</a><a class="btn btn--ghost" href="#">Set up your account</a></div><ul class="ticker"><li>19 connectors</li><li>SCD2 warehouse — history is never overwritten</li><li>MoM / YTD forecasts &amp; CSV·Excel·JSON export</li><li>k-anonymity-gated benchmarks</li></ul></div><aside class="meter" aria-label="Live spend meter (illustrative)"><div class="meter__head"><span>Gross · month to date</span><span class="live"><span class="dot"></span>Live</span></div><div class="meter__gross" id="gross" aria-hidden="true">$0</div><div class="meter__sub"><span class="up">▲ 8.5%</span><span>vs. last month · the meter never stops</span></div><div class="signal-wrap" aria-hidden="true"><div class="signal-base"></div><svg class="signal-svg" id="signalTrace" viewBox="0 0 1200 64" preserveAspectRatio="none"><path id="signalPath" fill="none" stroke="var(--signal)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg></div><div class="meter__split"><div class="cell cell--signal"><div class="cell__k">Signal · ai_credits</div><div class="cell__v mono">18.7M</div><div class="cell__n">a daily per-user hint</div></div><div class="cell cell--billed"><div class="cell__k">Billed · truth</div><div class="cell__v mono">$72,430</div><div class="cell__n">authoritative invoice</div></div></div><div class="meter__foot">billed truth lags the signal by ~3 days — by design, not a bug</div></aside></div></section><div class="trace" aria-hidden="true"><svg id="dividerTrace1" viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="none" stroke="var(--signal)" stroke-width="1.4" stroke-opacity=".5" vector-effect="non-scaling-stroke"></path></svg></div><section class="band leaks" id="leaks"><div class="wrap"><p class="eyebrow rise">Where it leaks</p><h2 class="head rise">Money escapes through the gaps GitHub leaves uncounted.</h2><p class="lede rise">None of these show up as a line item. Every one is a number we can put on the table this week.</p><div class="ledger"><div class="row"><div class="row__code"><span class="tag">SEAT·IDLE</span><small>license waste</small></div><div class="row__claim"><b>One in five Copilot seats</b> goes a full month without a keystroke — and you&#x27;re billed for every one of them.</div><div class="row__metric">$226K<small>/ yr reclaimable</small></div></div><div class="row row--burn"><div class="row__code"><span class="tag">RUN·BURN</span><small>compute</small></div><div class="row__claim">Self-hosted runners sit idle at an hourly cost <b>GitHub never surfaces</b>. We model it from your infra rates.</div><div class="row__metric">286<small>runners, modeled</small></div></div><div class="row row--burn"><div class="row__code"><span class="tag">CDSP·IDLE</span><small>codespaces</small></div><div class="row__claim">Codespaces left <b>running idle or over-provisioned</b> burn spend GitHub bills as one org lump. We flag idle and oversized machines from the daily snapshot.</div><div class="row__metric">IDLE<small>+ oversized, flagged</small></div></div><div class="row"><div class="row__code"><span class="tag">STOR·CREEP</span><small>storage</small></div><div class="row__claim">Actions artifacts, packages, and LFS <b>quietly accrue storage cost</b>. We itemize it by category instead of leaving it a single line on the invoice.</div><div class="row__metric">×5<small>categories, billed $</small></div></div><div class="row row--drift"><div class="row__code"><span class="tag">CR·DRIFT</span><small>reconciliation</small></div><div class="row__claim">Credit signals drift from the invoice and <b>never reconcile themselves</b>. We anchor every signal to billed dollars.</div><div class="row__metric">±10%<small>signal vs. billed</small></div></div><div class="row"><div class="row__code"><span class="tag">REPO·BLIND</span><small>attribution</small></div><div class="row__claim">GitHub won&#x27;t attribute Copilot cost to a repo or team. <b>Our model does</b> — and labels it an estimate, every time.</div><div class="row__metric">EST<small>honestly marked</small></div></div></div></div></section><div class="trace" aria-hidden="true"><svg id="dividerTrace2" viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="none" stroke="var(--billed)" stroke-width="1.4" stroke-opacity=".5" vector-effect="non-scaling-stroke"></path></svg></div><section class="band reconcile" id="reconcile"><div class="wrap recon__grid"><div><p class="eyebrow is-billed rise">Signal vs. billed</p><p class="recon__statement rise">A <span class="sig">usage signal</span> is not a <span class="bil">dollar</span>. We meter the signal, anchor it to the billed truth, and show you the gap.</p><p class="recon__note rise"><code>ai_credits_used</code> is a single daily per-user number — a hint, never an invoice. Money comes from the billing API. Most tools quietly conflate the two and call it a dashboard. We don&#x27;t. <b style="color:var(--phosphor)">We reconcile; we never conflate.</b></p></div><div class="scope rise" aria-hidden="true"><div class="scope__t">Net billed $ · per day</div><div class="scope__bar" id="reconBars"></div><div class="scope__legend"><span><i class="swatch swatch--sig"></i> Signal — provisional, leads by ~3 days</span><span><i class="swatch swatch--bil"></i> Billed — authoritative, what you reconcile to</span></div></div></div></section><section class="band" id="pipeline"><div class="wrap"><p class="eyebrow rise">How it meters</p><h2 class="head rise">A pipeline that assumes GitHub&#x27;s history is already disappearing.</h2><p class="lede rise">Metrics retain roughly a year, reports about a hundred days. What we don&#x27;t capture tonight is gone. So we capture all of it — nightly, versioned, attributed.</p><div class="pipe"><div class="stage"><div class="stage__n">01 / connect</div><div class="stage__t">Nineteen connectors</div><div class="stage__d">GitHub App tokens only, never PATs. ETag-aware, rate-limit-polite, version-pinned.</div></div><div class="stage"><div class="stage__n">02 / snapshot</div><div class="stage__t">Nightly capture</div><div class="stage__d">Everything dated, every night — because <em>ephemeral telemetry doesn&#x27;t wait</em>.</div></div><div class="stage"><div class="stage__n">03 / warehouse</div><div class="stage__t">SCD2 history</div><div class="stage__d">Versioned, never overwritten. Drift and benchmarking depend on keeping every prior truth.</div></div><div class="stage"><div class="stage__n">04 / attribute</div><div class="stage__t">Cost model</div><div class="stage__d">Credits become a modeled per-team, per-dev share — <em>marked EST</em>, never disguised as billed.</div></div><div class="stage"><div class="stage__n">05 / surface</div><div class="stage__t">Intelligence</div><div class="stage__d">Executive overview, run-rate forecasts, license &amp; Codespaces waste, storage by category, governance — served from our DB, exportable to CSV·Excel·JSON.</div></div></div></div></section><section class="band showcase" id="product"><div class="wrap"><p class="eyebrow rise">See it in action</p><h2 class="head rise">The intelligence, on screen — not a slide deck.</h2><p class="lede rise">Real dashboards from the demo workspace. Every modeled figure is labeled an estimate; every number carries an as-of date.</p><div class="shots"><figure class="shot rise"><div class="shot__scroll"><img src="/product/overview-kpis.png" width="2336" height="356" loading="lazy" decoding="async" alt="FinOpsAid executive overview: projected spend $91,172, budget utilization, spend YTD $94,084, potential savings $16,907, and a health score of 88."/></div><figcaption class="shot__cap"><b>Executive overview</b> — projected spend, budget, potential savings and a FinOps health score at a glance.</figcaption></figure><figure class="shot rise"><div class="shot__scroll"><img src="/product/copilot-kpis.png" width="2336" height="280" loading="lazy" decoding="async" alt="Copilot KPI row: total spend $87,034, 170 active users of 185, 32% acceptance rate, 142.8K interactions, 46K acceptances, 82.9K AI credits."/></div><figcaption class="shot__cap"><b>Copilot, at a glance</b> — spend, active seats, acceptance rate and interactions in one strip.</figcaption></figure><div class="shots__masonry"><figure class="shot rise"><img src="/product/spend-trend.png" width="1136" height="742" loading="lazy" decoding="async" alt="Spend Trend chart plotting billed dollars against AI credits used over the last 30 days."/><figcaption class="shot__cap"><b>Spend trend</b> — billed dollars vs. AI-credit usage, reconciled daily so the signal never poses as the invoice.</figcaption></figure><figure class="shot rise"><img src="/product/copilot-funnel.png" width="1136" height="674" loading="lazy" decoding="async" alt="Copilot adoption funnel: 185 licensed seats, 185 invited, 170 active, 164 regular users."/><figcaption class="shot__cap"><b>Copilot adoption</b> — licensed → invited → active → regular, so the drop-off you&#x27;re paying for is impossible to miss.</figcaption></figure><figure class="shot rise"><img src="/product/copilot-usage.png" width="1136" height="674" loading="lazy" decoding="async" alt="Copilot usage over time: daily active-user trend across the period."/><figcaption class="shot__cap"><b>Copilot usage over time</b> — the daily active-user trend, so adoption is tracked, not guessed.</figcaption></figure><figure class="shot rise"><img src="/product/model-mix.png" width="748" height="790" loading="lazy" decoding="async" alt="Copilot usage by model: modeled cost share across six models, led by claude-sonnet."/><figcaption class="shot__cap"><b>Usage by model</b> — modeled cost share per model, surfacing the frontier-model share that drives cost.</figcaption></figure><figure class="shot rise"><img src="/product/chargeback.png" width="1136" height="1498" loading="lazy" decoding="async" alt="Chargeback by department: modeled allocation of billed GitHub cost across Engineering and other departments."/><figcaption class="shot__cap"><b>Chargeback by team</b> — modeled cost allocation, so spend has an owner. Labeled an estimate, every time.</figcaption></figure><figure class="shot rise"><img src="/product/cost-drivers.png" width="748" height="946" loading="lazy" decoding="async" alt="Cost drivers grouped by product and ranked by share of spend."/><figcaption class="shot__cap"><b>Cost drivers</b> — what moved spend this period, grouped by product and ranked.</figcaption></figure><figure class="shot rise"><img src="/product/idle-seats.png" width="552" height="758" loading="lazy" decoding="async" alt="Inactive Licenses card: 21 idle Copilot seats costing an estimated $4,788 per year."/><figcaption class="shot__cap"><b>License waste</b> — idle Copilot seats and the modeled annual cost of leaving them running.</figcaption></figure><figure class="shot rise"><img src="/product/storage-treemap.png" width="1136" height="742" loading="lazy" decoding="async" alt="Storage cost by category treemap: Git LFS, packages, shared storage and Actions artifacts as billed dollars."/><figcaption class="shot__cap"><b>Storage by category</b> — Git LFS, packages, shared storage and Actions artifacts, each as billed dollars.</figcaption></figure><figure class="shot rise"><img src="/product/spend-by-product.png" width="1136" height="654" loading="lazy" decoding="async" alt="Spend by product donut: Copilot, Actions, Codespaces and storage split from one org bill."/><figcaption class="shot__cap"><b>Spend by product</b> — Copilot, Actions, Codespaces and storage, split out of one org bill.</figcaption></figure><figure class="shot rise"><img src="/product/cloudai-donut.png" width="1136" height="678" loading="lazy" decoding="async" alt="Cloud AI spend by cloud donut: Vertex AI, Azure OpenAI and Amazon Bedrock shares."/><figcaption class="shot__cap"><b>Cloud AI split</b> — Vertex, Azure OpenAI and Bedrock LLM spend, unified in one view.</figcaption></figure><figure class="shot rise"><img src="/product/runner-health.png" width="1136" height="874" loading="lazy" decoding="async" alt="Runner health: online, busy, idle and offline counts with modeled monthly cost per self-hosted runner."/><figcaption class="shot__cap"><b>Runner health</b> — online, busy, idle and offline, with modeled monthly cost per runner.</figcaption></figure><figure class="shot rise"><img src="/product/benchmarking.png" width="748" height="312" loading="lazy" decoding="async" alt="Benchmarking: engagement percentile against an anonymized cohort at p25, p50 and p75."/><figcaption class="shot__cap"><b>Peer benchmark</b> — where you land against the p25/p50/p75 of an anonymized cohort.</figcaption></figure><figure class="shot rise"><img src="/product/top-savings.png" width="1136" height="730" loading="lazy" decoding="async" alt="Top savings opportunities ranked by estimated annual savings: consolidate idle self-hosted runners, reclaim 21 idle Copilot seats for $4,788/yr, cut wasted CI, enable 2FA."/><figcaption class="shot__cap"><b>Ranked savings</b> — every opportunity with an estimated annual dollar figure and a confidence label.</figcaption></figure></div><figure class="shot rise"><div class="shot__scroll"><img src="/product/spend-over-time.png" width="2304" height="794" loading="lazy" decoding="async" alt="Cost Explorer spend over time: billed dollars versus AI credits used across the last 30 days with a forecast."/></div><figcaption class="shot__cap"><b>Every dollar over time</b> — the full cost trend from Cost Explorer, billed vs. credits, with a forecast.</figcaption></figure><figure class="shot rise"><div class="shot__scroll"><img src="/product/ai-credits-trend.png" width="1516" height="716" loading="lazy" decoding="async" alt="AI credits over time: billed AI-credit dollars against credits consumed on a dual axis."/></div><figcaption class="shot__cap"><b>AI credits over time</b> — billed credit dollars vs. credits consumed, on one dual axis.</figcaption></figure><figure class="shot rise"><div class="shot__scroll"><img src="/product/billing-bill.png" width="2304" height="696" loading="lazy" decoding="async" alt="Monthly GitHub bill: authoritative billed dollars per month with Copilot broken out by SKU."/></div><figcaption class="shot__cap"><b>The monthly bill</b> — authoritative billed dollars per month, Copilot broken out by SKU.</figcaption></figure><figure class="shot rise"><div class="shot__scroll"><img src="/product/anthropic-cache.png" width="2304" height="406" loading="lazy" decoding="async" alt="Claude cache efficiency: cache-read share of base input tokens, the biggest lever on token cost."/></div><figcaption class="shot__cap"><b>Cache efficiency</b> — cache-read share of Claude input, the single biggest lever on token cost.</figcaption></figure></div></div></section><section class="band" id="honesty"><div class="wrap"><div class="guard rise"><p class="guard__lead">We hold billing, per-developer, and permissions data for many tenants. The guardrails are the product.</p><div class="guard__grid"><div class="guard__item"><div class="guard__k">Read-only</div><div class="guard__v">We never write back to GitHub. No seat or permission changes, ever — unless you scope that decision separately.</div></div><div class="guard__item"><div class="guard__k">Permission-gated</div><div class="guard__v">Per-developer leaderboards support an aggregate-only mode. Monitoring-sensitive views stay behind permissions.</div></div><div class="guard__item"><div class="guard__k">k-anonymity</div><div class="guard__v">Benchmarking is the only cross-tenant path — aggregated, opt-in, and suppressed below cohort <em>k</em>.</div></div><div class="guard__item"><div class="guard__k">Marked estimates</div><div class="guard__v">Anything modeled is labeled EST in the UI. We&#x27;d rather show the gap than paper over it.</div></div></div></div></div></section><section class="band" id="guides"><div class="wrap"><p class="eyebrow rise">Start with your question</p><h2 class="head rise">Answers to what people actually ask about GitHub cost.</h2><p class="lede rise">One page per question — what Copilot really bills for, where Actions minutes go, and how to attribute engineering spend to the teams that generated it.</p><div class="guard" style="margin-top:28px"><div class="guard__grid"><a class="guard__item" href="/solutions/github-copilot-cost-management/"><div class="guard__k">GitHub Copilot cost management</div><div class="guard__v">The three numbers that tell you whether Copilot spend is under control — and the operating rhythm that keeps them there.</div></a><a class="guard__item" href="/solutions/github-copilot-cost-optimization/"><div class="guard__k">GitHub Copilot cost optimization</div><div class="guard__v">The Copilot levers ranked by payback per hour of effort — and the optimisations that quietly cost you more than they save.</div></a><a class="guard__item" href="/solutions/github-copilot-ai-credits/"><div class="guard__k">GitHub Copilot AI credits</div><div class="guard__v">What a credit is, which surfaces spend them, and why the model dropdown is the biggest lever nobody has pulled.</div></a><a class="guard__item" href="/solutions/github-copilot-finops/"><div class="guard__k">GitHub Copilot FinOps</div><div class="guard__v">The inform–optimize–operate loop applied to Copilot, and why the cost has no native owner until you give it one.</div></a><a class="guard__item" href="/solutions/github-actions-cost-allocation/"><div class="guard__k">GitHub Actions cost allocation</div><div class="guard__v">How to map billed minutes back to the team that ran them — including the monorepo and orphan cases everyone gets wrong.</div></a><a class="guard__item" href="/solutions/github-actions-cost-optimization/"><div class="guard__k">GitHub Actions cost optimization</div><div class="guard__v">Rank workflows by cost, fix the top ten, and stop paying storage rent on artifacts nobody downloads.</div></a><a class="guard__item" href="/solutions/github-engineering-cost-attribution/"><div class="guard__k">GitHub engineering cost attribution</div><div class="guard__v">Six meters, six different keys — and the three buckets every credible attribution model has to show.</div></a><a class="guard__item" href="/solutions/github-copilot-spend-analytics/"><div class="guard__k">GitHub Copilot spend analytics</div><div class="guard__v">Six metrics worth charting, four that actively mislead, and why retention is the real analytics problem.</div></a><a class="guard__item" href="/solutions/github-copilot-billing/"><div class="guard__k">GitHub Copilot billing</div><div class="guard__v">Subscription plus metered overage on one line — how seat changes settle, and why the dashboard is supposed to disagree with the invoice.</div></a><a class="guard__item" href="/solutions/github-ai-coding-cost/"><div class="guard__k">GitHub AI coding cost</div><div class="guard__v">Four invoices, one activity. Why judging AI coding cost from the Copilot line understates it — usually a lot.</div></a><a class="guard__item" href="/solutions/finops-for-github/"><div class="guard__k">FinOps for GitHub</div><div class="guard__v">Six meters, one line item, no owner. The FinOps loop applied to a bill that now moves on its own.</div></a><a class="guard__item" href="/solutions/github-cloud-cost-management/"><div class="guard__k">GitHub cloud cost management</div><div class="guard__v">Metered, variable, engineering-driven — and invisible to every tool you bought to manage exactly that.</div></a></div></div><div class="cta-row rise"><a class="btn btn--ghost" href="/solutions/">All guides <span class="arrow">→</span></a><a class="btn btn--ghost" href="/blog/">Read the blog</a></div></div></section><div class="trace" aria-hidden="true"><svg id="dividerTrace3" viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="none" stroke="var(--signal)" stroke-width="1.4" stroke-opacity=".5" vector-effect="non-scaling-stroke"></path></svg></div><section class="band cta-band" id="book"><div class="wrap"><p class="eyebrow rise" style="justify-content:center">Get started</p><h2 class="rise">Meter one month of your GitHub bill — free.</h2><p class="lede rise">Explore the live demo, or connect a read-only GitHub App and give us a nightly sync. We&#x27;ll hand you the idle seats, the runner burn, and the credit drift in a week. No write access. No PATs.</p><div class="cta-row rise"><a class="btn btn--primary" href="#">See the demo <span class="arrow">→</span></a><a class="btn btn--ghost" href="#">Set up your account</a></div></div></section></main><footer class="foot"><div class="wrap foot__in"><span class="mono">FINOPSAID · COPILOT-ANALYTICS — metering the invisible since the last sync.</span><nav class="foot__links"><a href="/solutions/">Guides</a><a href="#">Demo</a><a href="#">Pricing</a><a href="/blog/">Blog</a><a href="#">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/third-party-services/">Third-party services</a></nav></div></footer></div></div>
+    <!-- Static fallback for crawlers/agents that don't execute JS (Bing, LinkedIn, some AI bots) and
+         for JS-disabled visitors. The React app replaces #root on load; this content is never shown to
+         users with JS. Keep the headline/description in sync with the hero + meta tags above.
+
+         The id is load-bearing: scripts/prerender.mjs swaps THIS block for each route's own noscript
+         content, and matches it by id. Without the id its regex matched the first <noscript> in the
+         document — the font-stylesheet fallback in <head> — so every prerendered page ended up with
+         route content in <head> AND this homepage block still in <body>. Don't rename it in one place. -->
+    <noscript id="static-fallback"><main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;color:#E9EFF3;background:#0A0E12">
+      <h1>GitHub FinOps &amp; Copilot Cost Management — the GitHub spend no one is metering</h1>
+      <p>FinOpsAid helps engineering and finance teams measure, attribute, forecast and optimize GitHub
+        spend — Copilot seats, AI credits, GitHub Actions minutes, Codespaces, storage and self-hosted
+        runner fleets. Snapshotted nightly, attributed to teams, and reconciled against your real invoice,
+        so the cost GitHub never itemizes becomes dollars you can act on.</p>
+      <ul>
+        <li>Copilot analytics — surface idle seats and license waste.</li>
+        <li>GitHub Actions &amp; self-hosted runner cost modeling.</li>
+        <li>Codespaces and storage spend, itemized by category.</li>
+        <li>Team-level cost attribution, budgets, and month-over-month forecasts.</li>
+        <li>Every usage signal reconciled against the billed dollars — signal is never conflated with invoice.</li>
+      </ul>
+      <p><a href="https://finopsaid.com/pricing/">Pricing</a> · <a href="https://finopsaid.com/about/">About</a> ·
+        <a href="https://finopsaid.com/setup/">Connect your GitHub org (free, read-only)</a></p></main></noscript>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "project": "FinOpsAid",
+  "site": "https://finopsaid.com",
+  "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
+  "updated": "2026-11-30 18:45 UTC",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Project setup",
+      "owner_words": "Set the project up: every setup step doctor lists, in order, ticked with its proof.",
+      "status": "doing",
+      "started": "2026-11-30 18:41 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "A1 Understand the business and site",
+          "status": "todo",
+          "at": "2026-11-30 18:41 UTC",
+          "output": null
+        },
+        {
+          "n": 2,
+          "what": "A2 Project adapted to this business",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: growth.json filled in + no old-brand words"
+        },
+        {
+          "n": 3,
+          "what": "A2b Brand kit",
+          "status": "todo",
+          "at": "2026-11-30 18:41 UTC",
+          "output": null
+        },
+        {
+          "n": 4,
+          "what": "A3 Site repo cloned and studied",
+          "status": "todo",
+          "at": "2026-11-30 18:42 UTC",
+          "output": null
+        },
+        {
+          "n": 5,
+          "what": "A4 Analytics + Search Console connected",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: no connectors switched on (growth.json connectors): optional, the tools run without them"
+        },
+        {
+          "n": 6,
+          "what": "A5 Control of the live site proven",
+          "status": "todo",
+          "at": "2026-11-30 18:41 UTC",
+          "output": null
+        },
+        {
+          "n": 7,
+          "what": "A6 Task tracker",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: 1 tasks (1 open), 0 open owner questions"
+        },
+        {
+          "n": 8,
+          "what": "A7 Full site inventory",
+          "status": "todo",
+          "at": "2026-11-30 18:42 UTC",
+          "output": null
+        },
+        {
+          "n": 9,
+          "what": "A7b Site link graph",
+          "status": "todo",
+          "at": "2026-11-30 18:42 UTC",
+          "output": null
+        },
+        {
+          "n": 10,
+          "what": "A8 Page tracker running, history backfilled",
+          "status": "todo",
+          "at": "2026-11-30 18:41 UTC",
+          "output": null
+        },
+        {
+          "n": 11,
+          "what": "A9 Owner journal page current",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: journal/owner-journal.html is newer than the steps log and the journal"
+        },
+        {
+          "n": 12,
+          "what": "A10 Agent guards installed (Stop hook)",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: .claude/settings.json runs kit/hooks/stop_hook.sh when the agent stops, and `growth hook stage` after each task step"
+        },
+        {
+          "n": 13,
+          "what": "A11 Preview address set (golden rule guard)",
+          "status": "done",
+          "at": "2026-11-30 18:45 UTC",
+          "output": "doctor OK: preview_url http://localhost:5174"
+        },
+        {
+          "n": 14,
+          "what": "A12 Hook commands find the kit",
+          "status": "done",
+          "at": "2026-11-30 18:41 UTC",
+          "output": "doctor OK: every hook command resolves (growth on the PATH, or the kit folder it names exists)"
+        },
+        {
+          "n": 15,
+          "what": "A13 Agent harness complete",
+          "status": "done",
+          "at": "2026-11-30 18:42 UTC",
+          "output": "doctor OK: Stop hook with status message: OK; Workflow guard (hook stage): OK; Status line: OK; Permissions block: OK; Skills: OK; CLAUDE.md before-you-act lines: OK; Git hooks: OK"
+        },
+        {
+          "n": 16,
+          "what": "A14 Research browser connected, market region set",
+          "status": "todo",
+          "at": "2026-11-30 18:41 UTC",
+          "output": null
+        },
+        {
+          "n": 17,
+          "what": "A15 Work is tracked in a task",
+          "status": "todo",
+          "at": "2026-11-30 18:42 UTC",
+          "output": null
+        }
+      ]
+    }
+  ],
+  "questions": []
+}

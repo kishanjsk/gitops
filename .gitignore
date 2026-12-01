@@ -1,0 +1,20 @@
+# Growth project: data the tools write, keys and scratch files stay out of git.
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+state/
+page-tracker/data.json
+page-tracker/insights*.json
+page-tracker/insights.md
+page-tracker/cluster-*.json
+page-tracker/diffs/
+page-tracker/report.html
+page-tracker/sitemap-cache.json
+page-tracker/*.log
+archive/
+research/raw/
+__pycache__/
+.DS_Store
+.private-words
