@@ -98,9 +98,18 @@
       }
     },
     "browser": {
-      "status": "asked",
-      "date": "2026-11-30T18:42+00:00"
+      "status": "done",
+      "date": "2026-12-01T06:49+00:00",
+      "answer": {
+        "name": "Browser 1",
+        "approval": "A0001"
+      },
+      "source": "agent",
+      "test": {
+        "command": "list_connected_browsers",
+        "result": "Browser 1 connected"
+      }
     }
   },
-  "updated": "2026-11-30T18:42+00:00"
+  "updated": "2026-12-01T06:49+00:00"
 }

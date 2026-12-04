@@ -1,0 +1,897 @@
+{
+ "tool": "growth brand-scan",
+ "read_on": "2026-12-01",
+ "base": "http://localhost:5174",
+ "company_domain": "finopsaid.com",
+ "max_pages": 25,
+ "requests": 13,
+ "pages": [
+  {
+   "url": "http://localhost:5174/",
+   "path": "/",
+   "category": "home",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:5174/llms.txt",
+   "path": "/llms.txt",
+   "category": "llms.txt",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:5174/terms",
+   "path": "/terms",
+   "category": "terms",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:5174/privacy",
+   "path": "/privacy",
+   "category": "privacy",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:5174/about",
+   "path": "/about",
+   "category": "about",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:5174/pricing",
+   "path": "/pricing",
+   "category": "pricing",
+   "status": 200
+  }
+ ],
+ "not_read": [
+  {
+   "url": "http://localhost:5174/llms-full.txt",
+   "status": 404
+  },
+  {
+   "url": "http://localhost:5174/.well-known/llms-full.txt",
+   "status": 404
+  },
+  {
+   "url": "http://localhost:5174/overview",
+   "status": 404
+  }
+ ],
+ "findings": {
+  "company": {
+   "home": {
+    "title": "FinOpsAid — GitHub Copilot & Actions Cost Analytics",
+    "description": "Track the GitHub spend no one is metering — Copilot seats, AI credits, Actions, Codespaces & storage, attributed to teams, forecast and reconciled against your real bill.",
+    "h1": "GitHub FinOps & Copilot Cost Management The GitHub spendno one is metering.",
+    "site_name": "FinOpsAid",
+    "url": "http://localhost:5174/"
+   },
+   "legal_names": [],
+   "copyright_holders": [],
+   "organization_data": [
+    {
+     "types": [
+      "Organization"
+     ],
+     "name": "FinOpsAid",
+     "legalName": "",
+     "url": "https://finopsaid.com/",
+     "email": "info.finopsaid@gmail.com",
+     "telephone": "",
+     "address": "",
+     "sameAs": [],
+     "contactPoints": [
+      {
+       "contactType": "sales",
+       "email": "info.finopsaid@gmail.com"
+      }
+     ],
+     "description": "FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.",
+     "slogan": "",
+     "foundingDate": "",
+     "vatID": "",
+     "taxID": "",
+     "source": "http://localhost:5174/"
+    },
+    {
+     "types": [
+      "Organization"
+     ],
+     "name": "FinOpsAid",
+     "legalName": "",
+     "url": "https://finopsaid.com/",
+     "email": "info.finopsaid@gmail.com",
+     "telephone": "",
+     "address": "",
+     "sameAs": [],
+     "contactPoints": [
+      {
+       "contactType": "sales",
+       "email": "info.finopsaid@gmail.com"
+      }
+     ],
+     "description": "FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.",
+     "slogan": "",
+     "foundingDate": "",
+     "vatID": "",
+     "taxID": "",
+     "source": "http://localhost:5174/terms"
+    },
+    {
+     "types": [
+      "Organization"
+     ],
+     "name": "FinOpsAid",
+     "legalName": "",
+     "url": "https://finopsaid.com/",
+     "email": "info.finopsaid@gmail.com",
+     "telephone": "",
+     "address": "",
+     "sameAs": [],
+     "contactPoints": [
+      {
+       "contactType": "sales",
+       "email": "info.finopsaid@gmail.com"
+      }
+     ],
+     "description": "FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.",
+     "slogan": "",
+     "foundingDate": "",
+     "vatID": "",
+     "taxID": "",
+     "source": "http://localhost:5174/privacy"
+    },
+    {
+     "types": [
+      "Organization"
+     ],
+     "name": "FinOpsAid",
+     "legalName": "",
+     "url": "https://finopsaid.com/",
+     "email": "info.finopsaid@gmail.com",
+     "telephone": "",
+     "address": "",
+     "sameAs": [],
+     "contactPoints": [
+      {
+       "contactType": "sales",
+       "email": "info.finopsaid@gmail.com"
+      }
+     ],
+     "description": "FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.",
+     "slogan": "",
+     "foundingDate": "",
+     "vatID": "",
+     "taxID": "",
+     "source": "http://localhost:5174/about"
+    },
+    {
+     "types": [
+      "Organization"
+     ],
+     "name": "FinOpsAid",
+     "legalName": "",
+     "url": "https://finopsaid.com/",
+     "email": "info.finopsaid@gmail.com",
+     "telephone": "",
+     "address": "",
+     "sameAs": [],
+     "contactPoints": [
+      {
+       "contactType": "sales",
+       "email": "info.finopsaid@gmail.com"
+      }
+     ],
+     "description": "FinOps for GitHub — cost visibility, Copilot analytics, budgets and forecasts.",
+     "slogan": "",
+     "foundingDate": "",
+     "vatID": "",
+     "taxID": "",
+     "source": "http://localhost:5174/pricing"
+    }
+   ],
+   "addresses": [],
+   "governing_law": [
+    {
+     "place": "India",
+     "sentence": "governed by the laws of India",
+     "sources": [
+      "http://localhost:5174/terms"
+     ],
+     "pages": 1,
+     "read_on": "2026-12-01"
+    }
+   ],
+   "jurisdiction": [
+    {
+     "place": "India",
+     "sentence": "governed by the laws of India",
+     "sources": [
+      "http://localhost:5174/terms"
+     ],
+     "pages": 1,
+     "read_on": "2026-12-01"
+    }
+   ],
+   "last_updated": [
+    {
+     "document": "terms",
+     "date": "September 2, 2026",
+     "source": "http://localhost:5174/terms",
+     "read_on": "2026-12-01"
+    },
+    {
+     "document": "privacy",
+     "date": "September 2, 2026",
+     "source": "http://localhost:5174/privacy",
+     "read_on": "2026-12-01"
+    }
+   ],
+   "laws": [],
+   "privacy_contacts": [],
+   "data_protection_officer": []
+  },
+  "emails": [
+   {
+    "email": "info.finopsaid@gmail.com",
+    "group": "other",
+    "label": "other",
+    "sources": [
+     "http://localhost:5174/terms",
+     "http://localhost:5174/privacy",
+     "http://localhost:5174/pricing",
+     "http://localhost:5174/ (JSON-LD)",
+     "http://localhost:5174/terms (JSON-LD)"
+    ],
+    "pages": 8,
+    "read_on": "2026-12-01"
+   }
+  ],
+  "phones": [],
+  "booking_links": [],
+  "ctas": [
+   {
+    "text": "Demo",
+    "strength": "strong",
+    "kinds": [
+     "link"
+    ],
+    "count": 10,
+    "pages": [
+     "http://localhost:5174/",
+     "http://localhost:5174/terms",
+     "http://localhost:5174/privacy",
+     "http://localhost:5174/about",
+     "http://localhost:5174/pricing"
+    ],
+    "sources": [
+     "http://localhost:5174/",
+     "http://localhost:5174/terms",
+     "http://localhost:5174/privacy",
+     "http://localhost:5174/about",
+     "http://localhost:5174/pricing"
+    ],
+    "regions": [
+     "nav"
+    ],
+    "targets": [
+     "https://finopsaid.com/overview"
+    ]
+   },
+   {
+    "text": "See the demo",
+    "strength": "strong",
+    "kinds": [
+     "link"
+    ],
+    "count": 3,
+    "pages": [
+     "http://localhost:5174/",
+     "http://localhost:5174/about"
+    ],
+    "sources": [
+     "http://localhost:5174/",
+     "http://localhost:5174/about"
+    ],
+    "regions": [
+     "main"
+    ],
+    "targets": []
+   },
+   {
+    "text": "Talk to us about enterprise",
+    "strength": "strong",
+    "kinds": [
+     "link"
+    ],
+    "count": 1,
+    "pages": [
+     "http://localhost:5174/pricing"
+    ],
+    "sources": [
+     "http://localhost:5174/pricing"
+    ],
+    "regions": [
+     "main"
+    ],
+    "targets": []
+   },
+   {
+    "text": "Try with your org — free",
+    "strength": "medium",
+    "kinds": [
+     "link"
+    ],
+    "count": 1,
+    "pages": [
+     "http://localhost:5174/pricing"
+    ],
+    "sources": [
+     "http://localhost:5174/pricing"
+    ],
+    "regions": [
+     "main"
+    ],
+    "targets": [
+     "https://finopsaid.com/setup"
+    ]
+   },
+   {
+    "text": "Try with your org",
+    "strength": "weak",
+    "kinds": [
+     "link"
+    ],
+    "count": 5,
+    "pages": [
+     "http://localhost:5174/",
+     "http://localhost:5174/terms",
+     "http://localhost:5174/privacy",
+     "http://localhost:5174/about",
+     "http://localhost:5174/pricing"
+    ],
+    "sources": [
+     "http://localhost:5174/",
+     "http://localhost:5174/terms",
+     "http://localhost:5174/privacy",
+     "http://localhost:5174/about",
+     "http://localhost:5174/pricing"
+    ],
+    "regions": [
+     "nav"
+    ],
+    "targets": []
+   }
+  ],
+  "main_cta": {
+   "text": "Demo",
+   "strength": "strong",
+   "kinds": [
+    "link"
+   ],
+   "count": 10,
+   "pages": [
+    "http://localhost:5174/",
+    "http://localhost:5174/terms",
+    "http://localhost:5174/privacy",
+    "http://localhost:5174/about",
+    "http://localhost:5174/pricing"
+   ],
+   "sources": [
+    "http://localhost:5174/",
+    "http://localhost:5174/terms",
+    "http://localhost:5174/privacy",
+    "http://localhost:5174/about",
+    "http://localhost:5174/pricing"
+   ],
+   "regions": [
+    "nav"
+   ],
+   "targets": [
+    "https://finopsaid.com/overview"
+   ]
+  },
+  "llms_txt": {
+   "found": true,
+   "source": "http://localhost:5174/llms.txt",
+   "read_on": "2026-12-01",
+   "title": "FinOpsAid",
+   "summary": "A FinOps console for GitHub spend. It meters Copilot seats and AI credits, Actions minutes, Codespaces, storage and self-hosted runners, attributes that spend to teams and developers, forecasts it, and reconciles every usage signal against the billed dollars.",
+   "intro": "Editorial principle: **a usage signal is not a dollar.** Figures sourced from a billing API are labelled billed; figures we compute by applying a rate to observed usage are labelled modeled. Anything quoted from this site should carry that distinction — it is the point of the product.",
+   "sections": [
+    {
+     "heading": "Product",
+     "links": [
+      {
+       "text": "FinOpsAid — GitHub Copilot & Actions Cost Analytics",
+       "url": "https://finopsaid.com/",
+       "note": "Track the GitHub spend no one is metering — Copilot seats, AI credits, Actions, Codespaces & storage, attributed to teams, forecast and reconciled against your real bill."
+      },
+      {
+       "text": "FinOpsAid Pricing — Per GitHub Org, Not Per Developer",
+       "url": "https://finopsaid.com/pricing/",
+       "note": "FinOpsAid pricing is per connected GitHub organization, not per developer. The read-only app is free; a 14-day trial starts only when you use it."
+      },
+      {
+       "text": "Set up FinOpsAid — Connect your GitHub org (read-only)",
+       "url": "https://finopsaid.com/setup/",
+       "note": "Connect your GitHub org to FinOpsAid in two steps: add the read-only App, then link your org. No writes, no seat changes, source code never stored."
+      },
+      {
+       "text": "About FinOpsAid — FinOps for GitHub and Copilot Spend",
+       "url": "https://finopsaid.com/about/",
+       "note": "About FinOpsAid: the console that meters GitHub Copilot, Actions, Codespaces and storage spend, attributes it to teams, and reconciles it to your real bill."
+      },
+      {
+       "text": "FinOpsAid Privacy Policy — How We Handle Your GitHub Data",
+       "url": "https://finopsaid.com/privacy/",
+       "note": "How FinOpsAid collects, uses and protects data: your GitHub org read-only metadata, account info, optional API keys, and Razorpay billing details."
+      },
+      {
+       "text": "FinOpsAid Terms of Service — Usage & Billing Terms",
+       "url": "https://finopsaid.com/terms/",
+       "note": "The agreement covering your use of FinOpsAid: the read-only service, GitHub App permissions, trial and subscription billing, and cancellation terms."
+      },
+      {
+       "text": "FinOpsAid Third-Party Services & Sub-processors List",
+       "url": "https://finopsaid.com/third-party-services/",
+       "note": "Every outside service FinOpsAid relies on, GitHub, Supabase, Razorpay, Google Analytics and more, what each sees and why, kept current on this page."
+      },
+      {
+       "text": "GitHub Copilot Cost & Usage Analytics — Live Demo | FinOpsAid",
+       "url": "https://finopsaid.com/copilot/",
+       "note": "Explore a live demo of FinOpsAid's Copilot analytics — seat adoption, idle-license waste, model mix and ROI, with real illustrative data and no signup."
+      }
+     ]
+    },
+    {
+     "heading": "Guides — one page per question about GitHub cost",
+     "links": [
+      {
+       "text": "All guides",
+       "url": "https://finopsaid.com/solutions/",
+       "note": "Practical guides to GitHub spend: Copilot cost management and optimization, AI credits, Actions allocation, engineering cost attribution and FinOps for GitHub."
+      },
+      {
+       "text": "GitHub Copilot cost management",
+       "url": "https://finopsaid.com/solutions/github-copilot-cost-management/",
+       "note": "GitHub Copilot cost management means tracking three numbers that move independently: assigned seats, metered AI-credit consumption, and the billed invoice. Seats are a fixed monthly commitment you control by assignment. Credits are variable and driven by which Copilot surfaces and models your developers use. The invoice is the only one finance sees — and it lags both. ([Markdown](https://finopsaid.com/solutions/github-copilot-cost-management/index.md))"
+      },
+      {
+       "text": "GitHub Copilot cost optimization",
+       "url": "https://finopsaid.com/solutions/github-copilot-cost-optimization/",
+       "note": "The highest-return GitHub Copilot cost optimization is reclaiming idle seats: sort Settings → Copilot → Access by last activity and reclaim seats idle for 30 days, after a quick check of the names. Next, set a default model, because Chat, CLI and agent requests are billed in AI credits ($0.01 each) at the serving model's token rate. Then cap agent use with user-level budgets. Code completions cost nothing extra. ([Markdown](https://finopsaid.com/solutions/github-copilot-cost-optimization/index.md))"
+      },
+      {
+       "text": "GitHub Copilot AI credits",
+       "url": "https://finopsaid.com/solutions/github-copilot-ai-credits/",
+       "note": "GitHub AI credits are how Copilot meters usage since 1 June 2026, when they replaced premium requests. One credit equals $0.01, charged from input, output and cached tokens at the serving model's rate. Chat, the CLI, the cloud agent, code review and Spaces spend credits; code completions don't. Business seats include 1,900 credits a month and Enterprise 3,900, pooled across the organization. ([Markdown](https://finopsaid.com/solutions/github-copilot-ai-credits/index.md))"
+      },
+      {
+       "text": "GitHub Copilot FinOps",
+       "url": "https://finopsaid.com/solutions/github-copilot-finops/",
+       "note": "FinOps for GitHub Copilot applies the inform–optimize–operate loop to a bill that, since 1 June 2026, has two meters. One is a fixed seat ($19 a month on Business, $39 on Enterprise); the other is pooled AI credits at $0.01 each, spent by chat, CLI and agents but not by code completions. Inform with one reconciled number, optimize seats before models, and give every team an owner. ([Markdown](https://finopsaid.com/solutions/github-copilot-finops/index.md))"
+      },
+      {
+       "text": "GitHub Actions cost allocation",
+       "url": "https://finopsaid.com/solutions/github-actions-cost-allocation/",
+       "note": "GitHub Actions cost allocation means assigning every billed minute to the team that ran it. In an enterprise account, GitHub's cost centers do part of it natively: Actions usage is charged to the cost center holding the repository or organization where the workflow ran. Anything finer — shared repositories, monorepos, per-workflow cost — you still build from the usage report. ([Markdown](https://finopsaid.com/solutions/github-actions-cost-allocation/index.md))"
+      },
+      {
+       "text": "GitHub Actions cost optimization",
+       "url": "https://finopsaid.com/solutions/github-actions-cost-optimization/",
+       "note": "GitHub Actions cost optimization starts with ranking, not tuning: a handful of workflows usually produce most of the bill. Find them under Insights → Actions Usage Metrics, price them at GitHub's per-minute rates — $0.006 for Linux, $0.010 for Windows, $0.062 for macOS — then apply four levers to the top of the list: trigger filters, caching, runner sizing and cancelling superseded runs. ([Markdown](https://finopsaid.com/solutions/github-actions-cost-optimization/index.md))"
+      },
+      {
+       "text": "GitHub engineering cost attribution",
+       "url": "https://finopsaid.com/solutions/github-engineering-cost-attribution/",
+       "note": "GitHub engineering cost attribution splits one platform invoice across the teams that generated it. In an enterprise account, cost centers attribute natively: Actions, Codespaces, Git LFS and Packages by repository or organization; Copilot licenses and AI credits by user. What they can't place — shared repositories, self-hosted runners, per-repository Copilot cost — has to be modeled, and labelled as an estimate. ([Markdown](https://finopsaid.com/solutions/github-engineering-cost-attribution/index.md))"
+      },
+      {
+       "text": "GitHub Copilot spend analytics",
+       "url": "https://finopsaid.com/solutions/github-copilot-spend-analytics/",
+       "note": "GitHub Copilot spend analytics starts in GitHub's AI usage view, under Billing & licensing → Usage, which breaks AI-credit consumption ($0.01 a credit) down by user, model, organization and cost center. Useful analytics then answers four questions: what did we spend, who spent it, is the trend one we chose, and does the usage you measure reconcile to the invoice. ([Markdown](https://finopsaid.com/solutions/github-copilot-spend-analytics/index.md))"
+      },
+      {
+       "text": "GitHub Copilot billing",
+       "url": "https://finopsaid.com/solutions/github-copilot-billing/",
+       "note": "GitHub Copilot billing has two parts: a per-seat fee ($19 a month for Copilot Business, $39 for Enterprise) and GitHub AI credits at $0.01 each, metered since 1 June 2026. Each seat adds its price in credits to a shared pool, and usage past the pool is billed as overage unless an admin blocks it. Removed seats stay billed until the cycle ends. ([Markdown](https://finopsaid.com/solutions/github-copilot-billing/index.md))"
+      },
+      {
+       "text": "GitHub AI coding cost",
+       "url": "https://finopsaid.com/solutions/github-ai-coding-cost/",
+       "note": "GitHub Copilot costs $19 a user a month on Business or $39 on Enterprise, each including AI credits of equal value at $0.01 a credit, with chat, CLI and agent use beyond the pooled allowance billed as overage. That's only the first invoice. AI coding also spends on direct LLM APIs, models on Vertex AI, Azure OpenAI or Bedrock, and Actions minutes. ([Markdown](https://finopsaid.com/solutions/github-ai-coding-cost/index.md))"
+      },
+      {
+       "text": "FinOps for GitHub",
+       "url": "https://finopsaid.com/solutions/finops-for-github/",
+       "note": "FinOps for GitHub means running GitHub's bill the way you run AWS or Azure. That bill has three parts: plan and Copilot licences, add-on subscriptions, and metered usage billed by calendar month — Actions runner minutes, Codespaces compute hours, storage in GB-months and Copilot AI credits. You make every meter visible, give each one an owner, then set budgets and policies that hold. ([Markdown](https://finopsaid.com/solutions/finops-for-github/index.md))"
+      },
+      {
+       "text": "GitHub cloud cost management",
+       "url": "https://finopsaid.com/solutions/github-cloud-cost-management/",
+       "note": "GitHub cloud cost management means controlling what you spend on GitHub itself — Copilot, Actions, Codespaces, storage — rather than using GitHub to manage AWS, Azure or GCP spend. Most cloud cost tools are built on hyperscaler billing exports, so GitHub only reaches them through GitHub's billing API, a downloaded usage report, or Azure billing. Self-hosted runners, meanwhile, sit on your cloud bill, splitting CI cost across two invoices. ([Markdown](https://finopsaid.com/solutions/github-cloud-cost-management/index.md))"
+      },
+      {
+       "text": "best GitHub Copilot cost management tools 2026",
+       "url": "https://finopsaid.com/solutions/best-github-copilot-cost-tools/",
+       "note": "There is no single best GitHub Copilot cost tool — there are five kinds, each built for a different job. GitHub's native budgets and cost centers cap spend. SaaS-management platforms reclaim seats across all your software. Cloud FinOps platforms add GitHub beside AWS and Azure. Observability and LLM-tracing tools show usage. GitHub-specific consoles, like FinOpsAid (ours), reconcile usage to the bill. ([Markdown](https://finopsaid.com/solutions/best-github-copilot-cost-tools/index.md))"
+      },
+      {
+       "text": "Jellyfish alternative for GitHub costs",
+       "url": "https://finopsaid.com/solutions/jellyfish-alternative-github-costs/",
+       "note": "Jellyfish is a software engineering intelligence platform: it measures where engineering effort and R&D money go, capitalizes R&D cost, and tracks AI-tool adoption and spend. It does not present itself as a tool for the GitHub invoice. If you want to cut GitHub's own bill — Copilot seats and AI credits, Actions minutes, runners, Codespaces, storage — you need a GitHub FinOps tool such as FinOpsAid (ours), not another engineering-intelligence platform. ([Markdown](https://finopsaid.com/solutions/jellyfish-alternative-github-costs/index.md))"
+      }
+     ]
+    },
+    {
+     "heading": "Reading guides — what every number in the console means",
+     "links": [
+      {
+       "text": "How do I read this dashboard? The grammar behind every number in FinOpsAid",
+       "url": "https://finopsaid.com/blog/how-to-read-finopsaid-what-every-number-means/",
+       "note": "Before any single page makes sense, four things do: the Period filter, the billed-vs-modeled badge, which direction is good, and how stale the data is. Read this first. ([Markdown](https://finopsaid.com/blog/how-to-read-finopsaid-what-every-number-means/index.md))"
+      },
+      {
+       "text": "Should I be worried about this spike? Reading the Alerts page and the anomaly feed",
+       "url": "https://finopsaid.com/blog/how-to-read-the-alerts-page/",
+       "note": "Alert severities, the anomaly feed's baseline and deviation columns, and the two-to-three-day lag — what each number on the FinOpsAid Alerts page means and when to act. ([Markdown](https://finopsaid.com/blog/how-to-read-the-alerts-page/index.md))"
+      },
+      {
+       "text": "What is Claude actually costing us? Reading the Anthropic page tab by tab",
+       "url": "https://finopsaid.com/blog/how-to-read-the-anthropic-claude-page/",
+       "note": "Billed spend, token composition, cache hit rate and per-member Enterprise analytics — every metric on the Anthropic page, and why it can legitimately be zero. ([Markdown](https://finopsaid.com/blog/how-to-read-the-anthropic-claude-page/index.md))"
+      },
+      {
+       "text": "Are we normal? Reading the Benchmarking page and its percentile bands",
+       "url": "https://finopsaid.com/blog/how-to-read-the-benchmarking-page/",
+       "note": "Percentiles, cohort size, k-anonymity suppression and your marker on the band — what the Benchmarking page compares, and what a high percentile does not mean. ([Markdown](https://finopsaid.com/blog/how-to-read-the-benchmarking-page/index.md))"
+      },
+      {
+       "text": "How do I set a budget that actually fires? Reading and using the Budgets page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-budgets-page/",
+       "note": "Scopes, units, percent used, the 80% and 100% thresholds, and the difference between your budgets and GitHub's — every control and figure on the FinOpsAid Budgets page. ([Markdown](https://finopsaid.com/blog/how-to-read-the-budgets-page/index.md))"
+      },
+      {
+       "text": "What are we spending on LLMs across three clouds? Reading the Cloud AI Spend page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-cloud-ai-spend-page/",
+       "note": "Vertex AI, Azure OpenAI and Amazon Bedrock in one view — what each KPI counts, what cost type and region mean, and why there is no per-developer split. ([Markdown](https://finopsaid.com/blog/how-to-read-the-cloud-ai-spend-page/index.md))"
+      },
+      {
+       "text": "Which dev environments are billing us for nothing? Reading the Codespaces page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-codespaces-page/",
+       "note": "Billed cost, idle and oversized flags, machine size and last-used dates — what each Codespaces column means, and why the org total is not a per-CS cost. ([Markdown](https://finopsaid.com/blog/how-to-read-the-codespaces-page/index.md))"
+      },
+      {
+       "text": "Is Copilot paying for itself? Reading all five tabs of the Copilot page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-copilot-page/",
+       "note": "Adoption funnel, acceptance rate, model mix, seat utilization and the ROI tab — every metric on the FinOpsAid Copilot page, what it measures, and which direction is good. ([Markdown](https://finopsaid.com/blog/how-to-read-the-copilot-page/index.md))"
+      },
+      {
+       "text": "Where is the money actually going? A section-by-section guide to the Cost Explorer",
+       "url": "https://finopsaid.com/blog/how-to-read-the-cost-explorer/",
+       "note": "Gross vs net, billed vs modeled, product vs SKU vs model, and why per-repository spend only shows CI. Every card on the FinOpsAid Cost Explorer, explained. ([Markdown](https://finopsaid.com/blog/how-to-read-the-cost-explorer/index.md))"
+      },
+      {
+       "text": "What does one developer actually cost us? Reading the Developers page, column by column",
+       "url": "https://finopsaid.com/blog/how-to-read-the-developers-page/",
+       "note": "Credits used, interactions, acceptance rate, dollars per credit and the red 2FA rows — every number on the Developers page, and which are only estimates. ([Markdown](https://finopsaid.com/blog/how-to-read-the-developers-page/index.md))"
+      },
+      {
+       "text": "Where are our CI minutes going? A guide to reading the GitHub Actions page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-github-actions-page/",
+       "note": "Modeled spend, total runs, success rate, average duration and cache storage — every card on the GitHub Actions page, and which figures reconcile to a bill. ([Markdown](https://finopsaid.com/blog/how-to-read-the-github-actions-page/index.md))"
+      },
+      {
+       "text": "How many seats are we paying for and not using? Reading the Licenses page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-licenses-page/",
+       "note": "Total, active, idle and pending-cancel seats, utilization, seat price and the reclaim table — every number on the Licenses page and what each one justifies. ([Markdown](https://finopsaid.com/blog/how-to-read-the-licenses-page/index.md))"
+      },
+      {
+       "text": "What am I looking at on the Overview dashboard? Every tile, chart and badge explained",
+       "url": "https://finopsaid.com/blog/how-to-read-the-overview-dashboard/",
+       "note": "A walkthrough of every tile and chart on the FinOpsAid Overview page: what each KPI counts, which direction is good, and why team totals never sum to a bill. ([Markdown](https://finopsaid.com/blog/how-to-read-the-overview-dashboard/index.md))"
+      },
+      {
+       "text": "Is our review process the bottleneck? How to read the Pull Requests page without turning it into a scoreboard",
+       "url": "https://finopsaid.com/blog/how-to-read-the-pull-requests-page/",
+       "note": "Open backlog, median time to close, review actions and the comment leaderboard — what each number measures, and which should never be used to rate a person. ([Markdown](https://finopsaid.com/blog/how-to-read-the-pull-requests-page/index.md))"
+      },
+      {
+       "text": "What do I actually send to the CFO? Reading the Reports page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-reports-page/",
+       "note": "Executive summary, current-month and year-end figures, storage splits, report highlights and the budget-versus-actual table — what each number means and what to export. ([Markdown](https://finopsaid.com/blog/how-to-read-the-reports-page/index.md))"
+      },
+      {
+       "text": "Which repositories are actually costing us? Reading the Repositories page column by column",
+       "url": "https://finopsaid.com/blog/how-to-read-the-repositories-page/",
+       "note": "Runs, failed runs, minutes, modeled Actions cost and the activity badge — what each Repositories column means, and why the default sort is recency, not cost. ([Markdown](https://finopsaid.com/blog/how-to-read-the-repositories-page/index.md))"
+      },
+      {
+       "text": "Are our self-hosted runners actually cheaper? Reading the Runners page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-runners-page/",
+       "note": "Modeled monthly cost, peak versus average utilization and the runner inventory — what each figure means, and why 100% utilization is a queue, not efficiency. ([Markdown](https://finopsaid.com/blog/how-to-read-the-runners-page/index.md))"
+      },
+      {
+       "text": "Which of these savings are real? Reading the Savings page and its confidence labels",
+       "url": "https://finopsaid.com/blog/how-to-read-the-savings-page/",
+       "note": "Potential annual savings, opportunity counts, the four categories and what high, medium and low confidence actually mean on the FinOpsAid Savings page. ([Markdown](https://finopsaid.com/blog/how-to-read-the-savings-page/index.md))"
+      },
+      {
+       "text": "Who can reach what, and who has no 2FA? Reading the Security & Governance page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-security-page/",
+       "note": "2FA compliance, admin count, findings by severity, permission drift and repository access — what each number on the FinOpsAid Security page means and which way is good. ([Markdown](https://finopsaid.com/blog/how-to-read-the-security-page/index.md))"
+      },
+      {
+       "text": "What is GitHub storage even charging us for? Reading the Storage page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-storage-page/",
+       "note": "Net cost, month-over-month change, category splits and the SKU table — every figure on the Storage page, and why it is the most trustworthy page of all. ([Markdown](https://finopsaid.com/blog/how-to-read-the-storage-page/index.md))"
+      },
+      {
+       "text": "Can I trust today's numbers? Reading the Sync Activity page",
+       "url": "https://finopsaid.com/blog/how-to-read-the-sync-activity-page/",
+       "note": "Run history, per-connector status, API call counts and records ingested — the admin page that tells you whether every other page in FinOpsAid is complete. ([Markdown](https://finopsaid.com/blog/how-to-read-the-sync-activity-page/index.md))"
+      },
+      {
+       "text": "Why don't our team costs add up to the bill? Reading the Teams page honestly",
+       "url": "https://finopsaid.com/blog/how-to-read-the-teams-page/",
+       "note": "Allocated cost, credit-share modeling, acceptance rate and the overlap warning — what every Teams column means, and why you must never add the rows up. ([Markdown](https://finopsaid.com/blog/how-to-read-the-teams-page/index.md))"
+      }
+     ]
+    },
+    {
+     "heading": "Articles on GitHub cost management",
+     "links": [
+      {
+       "text": "You can finally see what one Copilot code review costs. Measure it before you set the policy.",
+       "url": "https://finopsaid.com/blog/copilot-code-review-api-controls-credits-per-review/",
+       "note": "Copilot code review now shows AI credits per review, exposes effort and enablement through the REST API, and adds a bypass list for automatic reviews. ([Markdown](https://finopsaid.com/blog/copilot-code-review-api-controls-credits-per-review/index.md))"
+      },
+      {
+       "text": "GitHub's AI Scan spends your Copilot allowance first. Your security team holds the button.",
+       "url": "https://finopsaid.com/blog/github-ai-scan-code-security-ai-credits/",
+       "note": "GitHub AI Scan bills Code Security AI credits, drawing on Copilot's included allowance first. Per-scan caps, bulk-start math and the budget to set. ([Markdown](https://finopsaid.com/blog/github-ai-scan-code-security-ai-credits/index.md))"
+      },
+      {
+       "text": "December's Copilot model swaps aren't all price cuts. Two of them double.",
+       "url": "https://finopsaid.com/blog/copilot-december-model-deprecations-price-changes/",
+       "note": "Six Copilot models retire December 14, 2026. Haiku and Fable swaps cut prices; the Gemini swaps double them, and Gemini 4 Carbon's rate doubles December 1. ([Markdown](https://finopsaid.com/blog/copilot-december-model-deprecations-price-changes/index.md))"
+      },
+      {
+       "text": "Copilot's metrics now flag their own blind spots. Read those before you read the rest.",
+       "url": "https://finopsaid.com/blog/copilot-usage-metrics-november-2026-changes/",
+       "note": "Copilot usage metrics now flag missing telemetry, split out BYOK and custom models, and add a code review addressed rate. What each means for cost and ROI. ([Markdown](https://finopsaid.com/blog/copilot-usage-metrics-november-2026-changes/index.md))"
+      },
+      {
+       "text": "Which cost center is this developer in? GitHub now answers in one call.",
+       "url": "https://finopsaid.com/blog/github-cost-center-lookup-and-copilot-seat-apps/",
+       "note": "GitHub's new endpoint returns a resource's cost center in one call, and GitHub Apps can now manage enterprise Copilot seats. How to use both without new risk. ([Markdown](https://finopsaid.com/blog/github-cost-center-lookup-and-copilot-seat-apps/index.md))"
+      },
+      {
+       "text": "Copilot Automations can now cap their own AI credits. None of them do by default.",
+       "url": "https://finopsaid.com/blog/copilot-automations-ai-credit-limits/",
+       "note": "Copilot Automations now accept AI credit limits per run, day, week or month. None is on by default, and a per-run limit can't stop a chain of automations. ([Markdown](https://finopsaid.com/blog/copilot-automations-ai-credit-limits/index.md))"
+      },
+      {
+       "text": "Copilot code review now has a cost dial. Someone turned it up on September 28.",
+       "url": "https://finopsaid.com/blog/copilot-code-review-effort-levels-billing/",
+       "note": "Copilot code review's default moved to Balanced, Max uses more AI credits, and orgs can now choose who pays. The settings to check before reviews start failing. ([Markdown](https://finopsaid.com/blog/copilot-code-review-effort-levels-billing/index.md))"
+      },
+      {
+       "text": "Copilot Fusion picks the model now. You still pay for every one it picks.",
+       "url": "https://finopsaid.com/blog/copilot-fusion-billing-model-deprecations/",
+       "note": "Copilot Fusion bills every model it routes to at standard rates. What Cascade and Critique cost per task, and why the November 16 model swaps are price cuts. ([Markdown](https://finopsaid.com/blog/copilot-fusion-billing-model-deprecations/index.md))"
+      },
+      {
+       "text": "Copilot's usage metrics finally show which tools burn your tokens. They still don't show your bill.",
+       "url": "https://finopsaid.com/blog/copilot-usage-metrics-october-2026-changes/",
+       "note": "The Copilot usage metrics API now reports tokens by tool via totals_by_client — Claude Code, OpenCode, Codex. Why that's still not your bill, and what else changed. ([Markdown](https://finopsaid.com/blog/copilot-usage-metrics-october-2026-changes/index.md))"
+      },
+      {
+       "text": "GitHub Actions in October 2026 — retention now deletes your run history",
+       "url": "https://finopsaid.com/blog/github-actions-october-2026-updates/",
+       "note": "GitHub Actions October 2026: retention now deletes workflow runs and checks, Linux jobs may run on AWS, and macOS 14 is gone. What each change does to spend tracking. ([Markdown](https://finopsaid.com/blog/github-actions-october-2026-updates/index.md))"
+      },
+      {
+       "text": "GitHub Enterprise now includes Copilot. The seat is free; the meter starts at zero.",
+       "url": "https://finopsaid.com/blog/github-enterprise-includes-copilot-cost-math/",
+       "note": "GitHub Enterprise now includes Copilot: a $0 seat, no included AI credits, usage metered from the first request. When it beats Business, and the budget it needs. ([Markdown](https://finopsaid.com/blog/github-enterprise-includes-copilot-cost-math/index.md))"
+      },
+      {
+       "text": "pull_request_target gets blocked by default on December 2. The rehearsal is November 9.",
+       "url": "https://finopsaid.com/blog/pull-request-target-blocked-december-2/",
+       "note": "GitHub Actions blocks pull_request_target by default in public repos from December 2, 2026, with brownouts November 9 and 16. Find, allow or fix affected workflows. ([Markdown](https://finopsaid.com/blog/pull-request-target-blocked-december-2/index.md))"
+      },
+      {
+       "text": "Copilot can approve pull requests now. Two meters run when it does.",
+       "url": "https://finopsaid.com/blog/copilot-code-review-approvals-two-meters/",
+       "note": "Copilot code review can now approve pull requests. Each review bills twice — AI credits for tokens and Actions minutes for the agent infrastructure. ([Markdown](https://finopsaid.com/blog/copilot-code-review-approvals-two-meters/index.md))"
+      },
+      {
+       "text": "You can now set Copilot's default model centrally. Here's what it's worth.",
+       "url": "https://finopsaid.com/blog/copilot-enterprise-default-model-cost-math/",
+       "note": "GitHub can now set a Copilot default model per enterprise and per team. Published rates put a 13x spread between the two models it shipped this month. ([Markdown](https://finopsaid.com/blog/copilot-enterprise-default-model-cost-math/index.md))"
+      },
+      {
+       "text": "GitHub budgets can now expire. That quietly removes a hard stop.",
+       "url": "https://finopsaid.com/blog/github-user-budget-expiration-dates/",
+       "note": "GitHub user budgets can now carry an expiration date. Because user-level budgets always enforce a hard stop, letting one expire is a change in enforcement. ([Markdown](https://finopsaid.com/blog/github-user-budget-expiration-dates/index.md))"
+      },
+      {
+       "text": "GitHub App installation tokens got 13x longer. Here's the five-minute audit.",
+       "url": "https://finopsaid.com/blog/github-app-installation-token-format-change/",
+       "note": "GitHub App installation tokens went from exactly 40 characters to roughly 520, and the ghs_ prefix never changed. That is why the failure is silent. ([Markdown](https://finopsaid.com/blog/github-app-installation-token-format-change/index.md))"
+      },
+      {
+       "text": "Copilot prepaid billing starts October 1. Here's what it actually changes.",
+       "url": "https://finopsaid.com/blog/copilot-prepaid-billing-october-2026/",
+       "note": "Copilot moves to prepaid seat billing October 1. No prorated refunds, five model swaps, and a unified experience merge — the most consequential billing month yet. ([Markdown](https://finopsaid.com/blog/copilot-prepaid-billing-october-2026/index.md))"
+      },
+      {
+       "text": "Three GitHub Actions changes in September that affect how you track spend",
+       "url": "https://finopsaid.com/blog/github-actions-september-2026-updates/",
+       "note": "GitHub shipped a Runner Deprecation API, granular Dependabot permissions, and reusable workflow context in September 2026. All three touch your cost visibility. ([Markdown](https://finopsaid.com/blog/github-actions-september-2026-updates/index.md))"
+      },
+      {
+       "text": "Does prompt compression actually cut your Copilot bill? Partly, and sometimes it raises it",
+       "url": "https://finopsaid.com/blog/does-prompt-compression-cut-your-copilot-bill/",
+       "note": "Prompt compression cuts tokens, not always credits. Where it saves on GitHub Copilot, where it saves nothing, and the cache effect that backfires. ([Markdown](https://finopsaid.com/blog/does-prompt-compression-cut-your-copilot-bill/index.md))"
+      },
+      {
+       "text": "Model prices are falling fast. Copilot bills are not.",
+       "url": "https://finopsaid.com/blog/model-prices-are-falling-copilot-bills-are-not/",
+       "note": "Copilot got three cheaper models in a week, one at 73% lower list price. Why per-call rates fall while bills rise, and the metric that survives it. ([Markdown](https://finopsaid.com/blog/model-prices-are-falling-copilot-bills-are-not/index.md))"
+      },
+      {
+       "text": "A model discount with an expiry date is a budgeting event, not a saving",
+       "url": "https://finopsaid.com/blog/temporary-model-discounts-and-your-copilot-bill/",
+       "note": "GPT-5.6 Sol is half price in Copilot until September 3. The discount is real — the risk is that it moves your model defaults and nobody notices the rate return. ([Markdown](https://finopsaid.com/blog/temporary-model-discounts-and-your-copilot-bill/index.md))"
+      },
+      {
+       "text": "Are self-hosted runners actually cheaper? How to model the real cost",
+       "url": "https://finopsaid.com/blog/are-self-hosted-github-runners-cheaper/",
+       "note": "Self-hosted runners look cheaper because the meter moves to a cloud bill nobody reconciles. How to model cost per busy-minute, and when the switch really pays. ([Markdown](https://finopsaid.com/blog/are-self-hosted-github-runners-cheaper/index.md))"
+      },
+      {
+       "text": "Why did our Copilot bill change? Usage-based billing, explained for finance",
+       "url": "https://finopsaid.com/blog/copilot-usage-based-billing-what-changed/",
+       "note": "Copilot moved to usage-based billing in June 2026. Prices did not change but what you get for them did — and promotional credits hide the real bill for months. ([Markdown](https://finopsaid.com/blog/copilot-usage-based-billing-what-changed/index.md))"
+      },
+      {
+       "text": "Why do we only find out at month end? Setting GitHub budgets that catch overspend early",
+       "url": "https://finopsaid.com/blog/github-budgets-that-catch-overspend-early/",
+       "note": "A budget that tells you the money is gone isn't a control, it's a receipt. How to scope GitHub budgets to an owner and judge them on burn rate, not thresholds. ([Markdown](https://finopsaid.com/blog/github-budgets-that-catch-overspend-early/index.md))"
+      },
+      {
+       "text": "What are we paying for dev environments nobody is in? The Codespaces cost nobody owns",
+       "url": "https://finopsaid.com/blog/github-codespaces-idle-and-oversized-cost/",
+       "note": "Codespaces bills compute while it runs and storage while it exists, so stopping isn't deleting. Where idle and oversized environments hide, and how to stop it. ([Markdown](https://finopsaid.com/blog/github-codespaces-idle-and-oversized-cost/index.md))"
+      },
+      {
+       "text": "What does GitHub now attribute for you? Cost centers and AI credit pools",
+       "url": "https://finopsaid.com/blog/github-cost-centers-and-ai-credit-pools/",
+       "note": "GitHub shipped cost centers with pooled AI credits and per-user budgets. What that natively attributes, what it still does not, and how allocation changes. ([Markdown](https://finopsaid.com/blog/github-cost-centers-and-ai-credit-pools/index.md))"
+      },
+      {
+       "text": "What can we actually cut, and how confident are you? GitHub savings you can defend",
+       "url": "https://finopsaid.com/blog/github-savings-recommendations-you-can-defend/",
+       "note": "Most savings numbers sum everything technically reclaimable. How to split GitHub savings into certain, conditional and modeled — and rank by what converts. ([Markdown](https://finopsaid.com/blog/github-savings-recommendations-you-can-defend/index.md))"
+      },
+      {
+       "text": "Your September Copilot bill is already decided. Most teams won't look until it arrives.",
+       "url": "https://finopsaid.com/blog/september-copilot-bill-already-decided/",
+       "note": "Copilot promo credits ran into August 2026, so September is the first unsubsidised bill. The consumption behind it is visible now — if you look before the invoice does. ([Markdown](https://finopsaid.com/blog/september-copilot-bill-already-decided/index.md))"
+      },
+      {
+       "text": "What actually consumes AI credits? The Copilot surfaces that cost you money",
+       "url": "https://finopsaid.com/blog/what-actually-consumes-github-ai-credits/",
+       "note": "Completions are free, agents are not. A practical map of which Copilot surfaces burn AI credits, why model choice multiplies the bill, and where to save. ([Markdown](https://finopsaid.com/blog/what-actually-consumes-github-ai-credits/index.md))"
+      },
+      {
+       "text": "Which Copilot model should we default to? Model choice is now a cost lever",
+       "url": "https://finopsaid.com/blog/which-copilot-model-should-we-default-to/",
+       "note": "Copilot credits burn at each model's own token rate, so model choice sets the bill. How to pick a sensible default per use case without slowing anyone down. ([Markdown](https://finopsaid.com/blog/which-copilot-model-should-we-default-to/index.md))"
+      },
+      {
+       "text": "Why is storage on the GitHub bill at all? Artifacts, packages and the retention nobody set",
+       "url": "https://finopsaid.com/blog/why-is-github-storage-on-the-bill/",
+       "note": "Nobody provisions GitHub storage, which is why it grows. Where the gigabytes come from — artifacts, packages, Codespaces — and the one setting that stops it. ([Markdown](https://finopsaid.com/blog/why-is-github-storage-on-the-bill/index.md))"
+      },
+      {
+       "text": "What does one developer cost us? GitHub unit economics that survive a budget review",
+       "url": "https://finopsaid.com/blog/cost-per-active-developer-github-unit-economics/",
+       "note": "Spend divided by headcount answers nothing. How to build a GitHub cost-per-developer figure with a denominator that can move, and keep it out of reviews. ([Markdown](https://finopsaid.com/blog/cost-per-active-developer-github-unit-economics/index.md))"
+      },
+      {
+       "text": "How good are we at this, really? A maturity model for GitHub cost management",
+       "url": "https://finopsaid.com/blog/finops-maturity-model-github-crawl-walk-run/",
+       "note": "Crawl, walk, run: what each stage of FinOps maturity looks like on GitHub, how to place your org honestly, and what moving up one stage actually costs. ([Markdown](https://finopsaid.com/blog/finops-maturity-model-github-crawl-walk-run/index.md))"
+      },
+      {
+       "text": "What breaks the glass? Designing GitHub cost alerts people don't mute",
+       "url": "https://finopsaid.com/blog/github-cost-alerts-that-people-dont-mute/",
+       "note": "Most cost alerting either never fires or gets muted. How to decide what deserves to interrupt a human, who it reaches, and why never to page on an estimate. ([Markdown](https://finopsaid.com/blog/github-cost-alerts-that-people-dont-mute/index.md))"
+      },
+      {
+       "text": "Who tells us when GitHub spend jumps? Anomaly detection beyond a threshold",
+       "url": "https://finopsaid.com/blog/github-spend-anomaly-detection/",
+       "note": "Catch GitHub cost spikes before the invoice does. What anomaly detection really needs: a baseline that knows your week, workable severity, and attribution. ([Markdown](https://finopsaid.com/blog/github-spend-anomaly-detection/index.md))"
+      },
+      {
+       "text": "Can I just get this monthly? Building a GitHub cost report an executive will read",
+       "url": "https://finopsaid.com/blog/monthly-github-cost-report-executives-read/",
+       "note": "What belongs in a monthly GitHub cost report an executive will actually read — and the two other reports nobody tells you to write until it's too late. ([Markdown](https://finopsaid.com/blog/monthly-github-cost-report-executives-read/index.md))"
+      },
+      {
+       "text": "How does your GitHub and Copilot spend compare? A guide to benchmarking engineering costs",
+       "url": "https://finopsaid.com/blog/benchmarking-github-copilot-spend/",
+       "note": "Cutting Copilot spend 10% — good or bad? Only a benchmark answers that. How to compare GitHub costs against your own history and real peers, not averages. ([Markdown](https://finopsaid.com/blog/benchmarking-github-copilot-spend/index.md))"
+      },
+      {
+       "text": "Your dormant GitHub seats are a security problem, not just a cost",
+       "url": "https://finopsaid.com/blog/dormant-github-seats-cost-and-security/",
+       "note": "An unused GitHub seat sits on two ledgers: the one finance watches and the one security should. Why dormant accounts are waste and risk at the same time. ([Markdown](https://finopsaid.com/blog/dormant-github-seats-cost-and-security/index.md))"
+      },
+      {
+       "text": "GitHub cost chargeback: attributing spend to teams and departments",
+       "url": "https://finopsaid.com/blog/github-cost-chargeback-by-team/",
+       "note": "GitHub does not attribute Copilot spend to teams. How to build a showback model that stays honest about what is modeled, and survives a budget review. ([Markdown](https://finopsaid.com/blog/github-cost-chargeback-by-team/index.md))"
+      },
+      {
+       "text": "Is GitHub Copilot worth it? How to measure Copilot ROI",
+       "url": "https://finopsaid.com/blog/measuring-github-copilot-roi/",
+       "note": "Copilot bills per seat whether it earns its keep or not. How to measure the return with numbers you can defend: adoption, acceptance and cost per developer. ([Markdown](https://finopsaid.com/blog/measuring-github-copilot-roi/index.md))"
+      },
+      {
+       "text": "A usage signal is not a dollar — reconciling GitHub's AI credits to your bill",
+       "url": "https://finopsaid.com/blog/reconciling-github-ai-credits-to-your-bill/",
+       "note": "GitHub's AI credits measure usage, not spend. What credits actually are, why they diverge from the invoice, and how to reconcile the two without guessing. ([Markdown](https://finopsaid.com/blog/reconciling-github-ai-credits-to-your-bill/index.md))"
+      },
+      {
+       "text": "Tracking AI spend across your org — Copilot, Claude, and the cloud LLM bill",
+       "url": "https://finopsaid.com/blog/tracking-ai-api-spend-across-your-org/",
+       "note": "Copilot, Anthropic, Vertex AI, Azure OpenAI and Bedrock each bill in their own console and their own units. How to get all of your AI spend into one view. ([Markdown](https://finopsaid.com/blog/tracking-ai-api-spend-across-your-org/index.md))"
+      },
+      {
+       "text": "A FinOps playbook for GitHub spend",
+       "url": "https://finopsaid.com/blog/finops-playbook-for-github-spend/",
+       "note": "GitHub is a metered cloud platform now, not a flat per-seat bill. A practical FinOps playbook for visibility, attribution and control over what you spend. ([Markdown](https://finopsaid.com/blog/finops-playbook-for-github-spend/index.md))"
+      },
+      {
+       "text": "How to find and reclaim idle GitHub Copilot seats",
+       "url": "https://finopsaid.com/blog/find-and-reclaim-idle-github-copilot-seats/",
+       "note": "Idle Copilot licences are the easiest GitHub cost to cut and the hardest to see. How to spot unused seats, reclaim them safely, and stop the waste returning. ([Markdown](https://finopsaid.com/blog/find-and-reclaim-idle-github-copilot-seats/index.md))"
+      },
+      {
+       "text": "GitHub Actions costs are hiding in plain sight",
+       "url": "https://finopsaid.com/blog/github-actions-costs-hiding-in-plain-sight/",
+       "note": "GitHub Actions is metered by the minute, and the meter runs faster than most teams expect. Where CI spend actually goes, and the levers that reliably cut it. ([Markdown](https://finopsaid.com/blog/github-actions-costs-hiding-in-plain-sight/index.md))"
+      }
+     ]
+    }
+   ],
+   "links": 90
+  },
+  "llms_full_txt": {
+   "found": false
+  },
+  "social": [],
+  "robots": {
+   "url": "http://localhost:5174/robots.txt",
+   "found": true,
+   "sitemaps": [
+    "https://finopsaid.com/sitemap.xml"
+   ]
+  }
+ },
+ "conflicts": [],
+ "not_found": [
+  "legal company name",
+  "postal address",
+  "email on the company's own domain",
+  "phone number",
+  "booking link (Calendly and the like)",
+  "llms-full.txt",
+  "social profiles"
+ ]
+}

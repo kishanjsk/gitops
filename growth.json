@@ -253,7 +253,89 @@
   "checkpoints_extra": "",
   "_checkpoints_extra": "A Markdown file of your own page rules, one per bullet, that no gate check runs. preflight adds them to research/<key>-checkpoints.md as manual checks; each must be ticked with a proof (' -- <what you saw>') before growth ready passes.",
   "new_pages": [],
-  "page_tracker": {},
+  "page_tracker": {
+    "page_sources": {
+      "/": [
+        "src/pages/Landing.tsx"
+      ],
+      "/pricing": [
+        "src/pages/Pricing.tsx"
+      ],
+      "/setup": [
+        "src/pages/Setup.tsx"
+      ],
+      "/about": [
+        "src/pages/About.tsx"
+      ],
+      "/privacy": [
+        "src/pages/Legal.tsx"
+      ],
+      "/terms": [
+        "src/pages/Legal.tsx"
+      ],
+      "/third-party-services": [
+        "src/pages/Legal.tsx"
+      ],
+      "/copilot": [
+        "src/pages/Copilot.tsx"
+      ],
+      "/solutions": [
+        "src/content/solutions.ts",
+        "src/pages/Solutions.tsx"
+      ],
+      "/solutions/github-copilot-cost-management": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-copilot-cost-optimization": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-copilot-ai-credits": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-copilot-finops": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-actions-cost-allocation": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-actions-cost-optimization": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-engineering-cost-attribution": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-copilot-spend-analytics": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-copilot-billing": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-ai-coding-cost": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/finops-for-github": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/github-cloud-cost-management": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/best-github-copilot-cost-tools": [
+        "src/content/solutions.ts"
+      ],
+      "/solutions/jellyfish-alternative-github-costs": [
+        "src/content/solutions.ts"
+      ],
+      "/blog": [
+        "src/pages/Blog.tsx"
+      ]
+    },
+    "content_globs": [
+      {
+        "glob": "content/blog/*.md",
+        "address": "/blog/{slug}/"
+      }
+    ]
+  },
   "evidence": {
     "shared_paths": null,
     "content_globs": [],

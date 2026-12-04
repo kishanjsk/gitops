@@ -1,0 +1,572 @@
+{
+ "colors": {
+  "accent": {
+   "evidence": "the strongest second colour (a text colour)",
+   "source": "site",
+   "value": "#2BD4A8"
+  },
+  "background": {
+   "evidence": "the page's own background on 4 pages",
+   "source": "site",
+   "value": "#F6F7FB"
+  },
+  "border": {
+   "evidence": "the most common border colour",
+   "source": "site",
+   "value": "#27343F"
+  },
+  "link": {
+   "evidence": "the colour of links inside text",
+   "source": "site",
+   "value": "#586675"
+  },
+  "onPrimary": {
+   "evidence": "the text colour on that button",
+   "source": "site",
+   "value": "#0A0E12"
+  },
+  "palette": {
+   "evidence": "other colours on the pages, by share of what is painted",
+   "source": "site",
+   "value": [
+    {
+     "hex": "#8A99A6",
+     "share": 97.5
+    },
+    {
+     "hex": "#1E2A34",
+     "share": 45.6
+    },
+    {
+     "hex": "#E9EFF3",
+     "share": 31.9
+    },
+    {
+     "hex": "#3E4145",
+     "share": 3.1
+    },
+    {
+     "hex": "#AFEBDE",
+     "share": 0.8
+    },
+    {
+     "hex": "#FF5D45",
+     "share": 0.7
+    },
+    {
+     "hex": "#FFFFFF",
+     "share": 0.4
+    }
+   ]
+  },
+  "primary": {
+   "evidence": "main call to action button \"Try with your org\" (4 on 4 pages)",
+   "source": "site",
+   "value": "#F5A524"
+  },
+  "surface": {
+   "evidence": "the biggest panel colour that is not the page colour",
+   "source": "site",
+   "value": "#0F161D"
+  },
+  "text": {
+   "evidence": "the most text on the pages (6% of it)",
+   "source": "site",
+   "value": "#586675"
+  }
+ },
+ "components": {
+  "button": {
+   "primary": {
+    "focus": {
+     "background": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#0A0E12"
+     },
+     "outline_color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "outline_offset": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 3
+     },
+     "outline_width": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 2
+     },
+     "shadow": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "rgba(245, 165, 36, 0.4) 0px 0px 0px 1px, rgba(245, 165, 36, 0.6) 0px 8px 24px -8px"
+     },
+     "text_decoration": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "none"
+     }
+    },
+    "hover": {
+     "background": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#E9EFF3"
+     },
+     "shadow": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "rgba(245, 165, 36, 0.6) 0px 0px 0px 1px, rgba(245, 165, 36, 0.7) 0px 12px 30px -8px"
+     },
+     "text_decoration": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "none"
+     },
+     "transform": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "matrix(1, 0, 0, 1, 0, -1)"
+     }
+    },
+    "rest": {
+     "background": {
+      "evidence": "painted behind the button text",
+      "ref": "colors.primary",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "color": {
+      "evidence": "button text colour",
+      "ref": "colors.onPrimary",
+      "source": "site",
+      "value": "#0A0E12"
+     },
+     "font_size": {
+      "evidence": "button text size",
+      "source": "site",
+      "value": "12.8px"
+     },
+     "font_weight": {
+      "evidence": "button text weight",
+      "source": "site",
+      "value": 600
+     },
+     "height": {
+      "evidence": "button height in px",
+      "source": "site",
+      "value": 38
+     },
+     "padding": {
+      "evidence": "inner space",
+      "source": "site",
+      "value": "9px 15px"
+     },
+     "radius": {
+      "evidence": "corner radius in px",
+      "source": "site",
+      "value": 8
+     },
+     "shadow": {
+      "evidence": "shadow at rest",
+      "source": "site",
+      "value": "rgba(245, 165, 36, 0.4) 0px 0px 0px 1px, rgba(245, 165, 36, 0.6) 0px 8px 24px -8px"
+     }
+    },
+    "text": {
+     "evidence": "4 on 4 pages",
+     "source": "site",
+     "value": "Try with your org"
+    }
+   },
+   "secondary": {
+    "focus": {
+     "border_color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#27343F"
+     },
+     "border_width": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 1
+     },
+     "color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#8A99A6"
+     },
+     "outline_color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "outline_offset": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 3
+     },
+     "outline_width": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 2
+     },
+     "text_decoration": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "none"
+     }
+    },
+    "hover": {
+     "border_color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#F5A524"
+     },
+     "border_width": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": 1
+     },
+     "color": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "#E9EFF3"
+     },
+     "text_decoration": {
+      "evidence": "read in the browser",
+      "source": "site",
+      "value": "none"
+     }
+    },
+    "rest": {
+     "border_color": {
+      "evidence": "button border",
+      "source": "site",
+      "value": "#27343F"
+     },
+     "border_width": {
+      "evidence": "button border",
+      "source": "site",
+      "value": 1
+     },
+     "color": {
+      "evidence": "button text colour",
+      "source": "site",
+      "value": "#8A99A6"
+     },
+     "font_size": {
+      "evidence": "button text size",
+      "source": "site",
+      "value": "11.84px"
+     },
+     "font_weight": {
+      "evidence": "button text weight",
+      "source": "site",
+      "value": 500
+     },
+     "height": {
+      "evidence": "button height in px",
+      "source": "site",
+      "value": 30
+     },
+     "padding": {
+      "evidence": "inner space",
+      "source": "site",
+      "value": "6px 13px"
+     },
+     "radius": {
+      "evidence": "corner radius in px",
+      "source": "site",
+      "value": 999
+     }
+    },
+    "text": {
+     "evidence": "54 on 1 pages",
+     "source": "site",
+     "value": "finops49"
+    }
+   }
+  },
+  "link": {
+   "hover": {
+    "border_color": {
+     "evidence": "read in the browser",
+     "source": "site",
+     "value": "#F5A524"
+    },
+    "border_width": {
+     "evidence": "read in the browser",
+     "source": "site",
+     "value": 1
+    },
+    "color": {
+     "evidence": "read in the browser",
+     "source": "site",
+     "value": "#E9EFF3"
+    },
+    "text_decoration": {
+     "evidence": "read in the browser",
+     "source": "site",
+     "value": "none"
+    }
+   },
+   "rest": {
+    "color": {
+     "evidence": "links inside text",
+     "source": "site",
+     "value": "#E9EFF3"
+    },
+    "text_decoration": {
+     "evidence": "links inside text",
+     "source": "site",
+     "value": "none"
+    }
+   }
+  }
+ },
+ "cta": {
+  "main": {
+   "evidence": "docs/brand-scan.json: on 5 pages",
+   "source": "site",
+   "value": "Demo"
+  },
+  "others": {
+   "evidence": "docs/brand-scan.json",
+   "source": "site",
+   "value": [
+    "See the demo",
+    "Talk to us about enterprise",
+    "Try with your org — free",
+    "Try with your org"
+   ]
+  }
+ },
+ "logo": {
+  "appleTouchIcon": {
+   "evidence": "<link rel=\"apple-touch-icon\">",
+   "source": "site",
+   "value": "http://localhost:5174/apple-touch-icon.png"
+  },
+  "favicon": {
+   "evidence": "<link rel=\"icon\">",
+   "source": "site",
+   "value": "http://localhost:5174/favicon.svg"
+  },
+  "primary": {
+   "alt": "FinOpsAid",
+   "evidence": "the svg in the page header",
+   "height": 24,
+   "kind": "svg",
+   "source": "site",
+   "stage": "#0A0E12",
+   "svg": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"FinOpsAid\"><defs><linearGradient id=\"R5i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#141d26\"></stop><stop offset=\"1\" stop-color=\"#0A0E12\"></stop></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#R5i)\"></rect><rect x=\"0.75\" y=\"0.75\" width=\"62.5\" height=\"62.5\" rx=\"14.25\" fill=\"none\" stroke=\"#F5A524\" stroke-opacity=\"0.55\" stroke-width=\"1.5\"></rect><g transform=\"translate(14 14) scale(2.25)\"><path fill=\"#F5A524\" d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z\"></path></g></svg>",
+   "value": "inline svg",
+   "width": 24
+  },
+  "shareImage": {
+   "evidence": "og:image",
+   "source": "site",
+   "value": "https://finopsaid.com/og-image.png"
+  },
+  "themeColor": {
+   "evidence": "the theme-color meta tag",
+   "source": "site",
+   "value": "#0A0E12"
+  }
+ },
+ "meta": {
+  "base": "http://localhost:5174",
+  "errors": [],
+  "pages": [
+   "http://localhost:5174/",
+   "http://localhost:5174/pricing/",
+   "http://localhost:5174/blog/",
+   "http://localhost:5174/about/"
+  ],
+  "read_on": "2026-12-01"
+ },
+ "name": {
+  "evidence": "docs/brand-scan.json",
+  "source": "site",
+  "value": "FinOpsAid"
+ },
+ "radius": {
+  "card": {
+   "evidence": "the corner radius most often used on large panels",
+   "source": "site",
+   "value": 16
+  },
+  "control": {
+   "evidence": "the primary button's corner radius",
+   "source": "site",
+   "value": 8
+  },
+  "pill": {
+   "evidence": "fully round corners are used",
+   "source": "site",
+   "value": 999
+  },
+  "values": {
+   "evidence": "every corner radius used by more than a few elements",
+   "source": "site",
+   "value": [
+    2,
+    3,
+    4,
+    8,
+    10,
+    11,
+    16
+   ]
+  }
+ },
+ "schema": 1,
+ "shadows": {
+  "lg": {
+   "evidence": "used 19 times",
+   "source": "site",
+   "value": "rgba(0, 0, 0, 0.9) 0px 30px 70px -42px, rgba(255, 255, 255, 0.03) 0px 1px 0px 0px inset"
+  },
+  "md": {
+   "evidence": "used 12 times",
+   "source": "site",
+   "value": "rgb(245, 165, 36) 0px 0px 8px 0px"
+  },
+  "sm": {
+   "evidence": "used 6 times",
+   "source": "site",
+   "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(16, 18, 40, 0.08) 0px 1px 2px 0px"
+  }
+ },
+ "spacing": {
+  "steps": {
+   "evidence": "the paddings, margins and gaps used most (the site does not follow one grid)",
+   "source": "site",
+   "value": [
+    6,
+    7,
+    9,
+    13,
+    14,
+    16,
+    18,
+    20,
+    40
+   ]
+  }
+ },
+ "tagline": {
+  "evidence": "the home page's description",
+  "source": "site",
+  "value": "Track the GitHub spend no one is metering — Copilot seats, AI credits, Actions, Codespaces & storage, attributed to teams, forecast and reconciled against your real bill."
+ },
+ "typography": {
+  "families": {
+   "body": {
+    "evidence": "71% of the text is set in it",
+    "source": "site",
+    "stack": "Inter, system-ui, sans-serif",
+    "value": "Inter",
+    "weights": [
+     400,
+     500,
+     600,
+     700
+    ]
+   },
+   "heading": {
+    "evidence": "the font of the main heading (h1)",
+    "source": "site",
+    "stack": "\"Space Grotesk\", system-ui, sans-serif",
+    "value": "Space Grotesk",
+    "weights": [
+     500,
+     600
+    ]
+   },
+   "mono": {
+    "evidence": "the code font",
+    "source": "site",
+    "stack": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "value": "JetBrains Mono",
+    "weights": [
+     400,
+     500,
+     600,
+     700
+    ]
+   }
+  },
+  "scale": {
+   "body": {
+    "evidence": "read from the body on 4 pages",
+    "line_height": 1.6,
+    "source": "site",
+    "value": "16.96px",
+    "weight": 400
+   },
+   "h1": {
+    "evidence": "read from the h1 on 3 pages",
+    "letter_spacing": "-2.63px",
+    "line_height": 0.98,
+    "source": "site",
+    "value": "75.2px",
+    "weight": 600
+   },
+   "h2": {
+    "evidence": "read from the h2 on 4 pages",
+    "letter_spacing": "-0.93px",
+    "line_height": 1.04,
+    "source": "site",
+    "value": "46.4px",
+    "weight": 600
+   },
+   "h3": {
+    "evidence": "read from the h3 on 2 pages",
+    "letter_spacing": "3.58px",
+    "line_height": 1.6,
+    "source": "site",
+    "value": "11.2px",
+    "weight": 600
+   },
+   "h4": {
+    "evidence": "read from the h4 on 1 page",
+    "line_height": 1.6,
+    "source": "site",
+    "value": "16px",
+    "weight": 600
+   },
+   "small": {
+    "evidence": "read from the small on 4 pages",
+    "letter_spacing": "0.28px",
+    "line_height": 1.6,
+    "source": "site",
+    "value": "11.01px",
+    "weight": 400
+   }
+  }
+ },
+ "voice": {
+  "principles": {
+   "evidence": "BRAND.md section 8",
+   "source": "site",
+   "value": [
+    "Plain, concrete, written by someone who does the work. Short sentences. No filler words (seamless, unlock, leverage,"
+   ]
+  }
+ }
+}

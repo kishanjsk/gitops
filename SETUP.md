@@ -8,9 +8,10 @@ updated: <fill in: date>
 
 <!-- wizard:start -->
 - **Target market:** United States, en-US; Google parameters `gl=us&hl=en&pws=0`
-- **Research browser:** NOT connected: no job with a research step may start
+- **Research browser:** Browser 1 (Claude in Chrome, "By default: on"), confirmed 2026-12-01
 - **Google region:** NOT verified: no job with a research step may start
 - **Live-site rule:** no-crawl
+- **Preview address:** http://localhost:5174
 - **Releases approved by:** Kishan
 <!-- wizard:end -->
 

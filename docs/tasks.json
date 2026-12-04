@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-11-30 18:45 UTC",
+  "updated": "2026-12-01 06:49 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -15,30 +15,30 @@
         {
           "n": 1,
           "what": "A1 Understand the business and site",
-          "status": "todo",
-          "at": "2026-11-30 18:41 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-01 06:32 UTC",
+          "output": "doctor OK: docs/01-*.md"
         },
         {
           "n": 2,
           "what": "A2 Project adapted to this business",
           "status": "done",
-          "at": "2026-11-30 18:41 UTC",
-          "output": "doctor OK: growth.json filled in + no old-brand words"
+          "at": "2026-12-01 06:32 UTC",
+          "output": "doctor OK: growth.json filled in + no old-brand words; brand scan 2026-12-01: nothing to name"
         },
         {
           "n": 3,
           "what": "A2b Brand kit",
-          "status": "todo",
-          "at": "2026-11-30 18:41 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-01 06:42 UTC",
+          "output": "doctor OK: brand kit current: 12 colour roles, guidelines and tokens built"
         },
         {
           "n": 4,
           "what": "A3 Site repo cloned and studied",
-          "status": "todo",
-          "at": "2026-11-30 18:42 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-01 06:32 UTC",
+          "output": "doctor OK: GitOps-Frontend cloned; docs/02-*.md"
         },
         {
           "n": 5,
@@ -64,16 +64,16 @@
         {
           "n": 8,
           "what": "A7 Full site inventory",
-          "status": "todo",
-          "at": "2026-11-30 18:42 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-01 06:32 UTC",
+          "output": "doctor OK: 69 live pages vs 69 in the sitemap; built 2026-12-01 06:31 UTC"
         },
         {
           "n": 9,
           "what": "A7b Site link graph",
-          "status": "todo",
-          "at": "2026-11-30 18:42 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-01 06:32 UTC",
+          "output": "doctor OK: link-graph.db: 1644 links, 0 day(s) old"
         },
         {
           "n": 10,
@@ -86,8 +86,8 @@
           "n": 11,
           "what": "A9 Owner journal page current",
           "status": "done",
-          "at": "2026-11-30 18:41 UTC",
-          "output": "doctor OK: journal/owner-journal.html is newer than the steps log and the journal"
+          "at": "2026-12-01 06:49 UTC",
+          "output": "doctor BUSY: journal/owner-journal.html is behind a log line written in the last 15 minutes (BUSY: the Stop hook rebuilds it)"
         },
         {
           "n": 12,

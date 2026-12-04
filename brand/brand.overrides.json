@@ -1,0 +1,19 @@
+{
+ "colors": {
+  "background": {
+   "value": "#0A0E12"
+  },
+  "link": {
+   "value": "#F5A524"
+  },
+  "muted": {
+   "value": "#8A99A6"
+  },
+  "surface": {
+   "value": "#121A22"
+  },
+  "text": {
+   "value": "#E9EFF3"
+  }
+ }
+}
