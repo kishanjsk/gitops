@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-12-01 06:49 UTC",
+  "updated": "2026-12-07 05:16 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -72,8 +72,8 @@
           "n": 9,
           "what": "A7b Site link graph",
           "status": "done",
-          "at": "2026-12-01 06:32 UTC",
-          "output": "doctor OK: link-graph.db: 1644 links, 0 day(s) old"
+          "at": "2026-12-07 04:41 UTC",
+          "output": "doctor OK: link-graph.db: 1644 links, 5 day(s) old"
         },
         {
           "n": 10,
@@ -86,8 +86,8 @@
           "n": 11,
           "what": "A9 Owner journal page current",
           "status": "done",
-          "at": "2026-12-01 06:49 UTC",
-          "output": "doctor BUSY: journal/owner-journal.html is behind a log line written in the last 15 minutes (BUSY: the Stop hook rebuilds it)"
+          "at": "2026-12-07 04:41 UTC",
+          "output": "doctor OK: journal/owner-journal.html is newer than the steps log and the journal"
         },
         {
           "n": 12,
@@ -130,6 +130,226 @@
           "status": "todo",
           "at": "2026-11-30 18:42 UTC",
           "output": null
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "GitHub Copilot cost management page rewrite",
+      "owner_words": "CiteFox fix brief 2026-12-03: rewrite /solutions/jellyfish-alternative-github-costs/ to the 7-section outline",
+      "status": "doing",
+      "started": "2026-12-07 04:42 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "Snapshot: growth page_snapshot /solutions/jellyfish-alternative-github-costs",
+          "status": "done",
+          "at": "2026-12-07 04:43 UTC",
+          "output": "docs/01-project-understanding.md inventory baseline, page tracked",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "docs/01-project-understanding.md",
+                "sha256": "dca57f5c6f8d87e1d720f57aff5d63ba8f5011da349b0dc11bc051d7da60c97d"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 2,
+          "what": "Rewrite page to the CiteFox 7-section outline (tool-kind choice, SEI coverage, what a Copilot cost tool must show, idle seats + team/model spend, side-by-side vs GitHub billing, how to choose, FAQ) with 3-column comparison table",
+          "status": "done",
+          "at": "2026-12-07 04:43 UTC",
+          "output": "GitOps-Frontend commit cec0258, src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "src/content/solutions.ts",
+                "sha256": "fc5b9eff034d45a8820090623286571efadad619070ce40e9099184aa5d39d76"
+              }
+            ],
+            "commits": [
+              "cec0258"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 3,
+          "what": "Pre-flight gate (growth preflight) on the page",
+          "status": "todo",
+          "at": "2026-12-07 04:43 UTC",
+          "output": null
+        },
+        {
+          "n": 4,
+          "what": "growth ready must say READY before owner sees the URL",
+          "status": "todo",
+          "at": "2026-12-07 04:43 UTC",
+          "output": null
+        },
+        {
+          "n": 5,
+          "what": "Merge seo/jellyfish-alternative to main and deploy (owner yes required first)",
+          "status": "blocked",
+          "at": "2026-12-07 04:43 UTC",
+          "output": "waiting on: setup doctor 17/17 + owner yes"
+        },
+        {
+          "n": 6,
+          "what": "Worktree: branch for the rewrite",
+          "status": "done",
+          "at": "2026-12-07 04:43 UTC",
+          "output": "GitOps-Frontend commit cec0258",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "cec0258"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 7,
+          "what": "Build check: npm run build clean",
+          "status": "done",
+          "at": "2026-12-07 04:43 UTC",
+          "output": "GitOps-Frontend commit cec0258",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "cec0258"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Faros AI alternative page for GitHub costs",
+      "owner_words": "Draft fix from CiteFox Q4 (faros ai alternative github spend): new /solutions/faros-ai-alternative-github-costs/ page",
+      "status": "doing",
+      "started": "2026-12-07 05:14 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "Identify the content gap from CiteFox Questions list (89 tracked questions, not_cited/brand_mentioned status)",
+          "status": "done",
+          "at": "2026-12-07 05:15 UTC",
+          "output": "docs/citefox-fixes.md",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "docs/citefox-fixes.md",
+                "sha256": "f3dc50d63333ff3681335ddbde57e98816273d387c8222fdee3683dbb906e64e"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 2,
+          "what": "Research the competitor own public pages for its actual GitHub/Copilot cost claims, not guessed",
+          "status": "done",
+          "at": "2026-12-07 05:15 UTC",
+          "output": "GitOps-Frontend commit bf48403",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "bf48403"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 3,
+          "what": "Check for an existing page targeting the same keyword before writing a new one",
+          "status": "done",
+          "at": "2026-12-07 05:16 UTC",
+          "output": "docs/citefox-fixes.md",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "docs/citefox-fixes.md",
+                "sha256": "f3dc50d63333ff3681335ddbde57e98816273d387c8222fdee3683dbb906e64e"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 4,
+          "what": "Write the page: answer, 5 sections, comparison table, FAQs, honest limits",
+          "status": "done",
+          "at": "2026-12-07 05:16 UTC",
+          "output": "GitOps-Frontend commit bf48403",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "bf48403"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 5,
+          "what": "Build check: npm run build clean, no dead blog links, SEO length checks pass",
+          "status": "done",
+          "at": "2026-12-07 05:16 UTC",
+          "output": "GitOps-Frontend commit bf48403",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "bf48403"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "188128cd67704f414d177a67c77bb2ccfa8f19e0"
+        },
+        {
+          "n": 6,
+          "what": "Pre-flight gate (growth preflight) on the page",
+          "status": "todo",
+          "at": "2026-12-07 05:16 UTC",
+          "output": null
+        },
+        {
+          "n": 7,
+          "what": "growth ready must say READY before owner sees the URL",
+          "status": "todo",
+          "at": "2026-12-07 05:16 UTC",
+          "output": null
+        },
+        {
+          "n": 8,
+          "what": "Merge seo/jellyfish-alternative to main and deploy (owner yes required first)",
+          "status": "blocked",
+          "at": "2026-12-07 05:16 UTC",
+          "output": "waiting on: setup doctor 17/17 + owner yes"
         }
       ]
     }
