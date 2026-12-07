@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-12-07 05:16 UTC",
+  "updated": "2026-12-07 05:35 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -349,6 +349,139 @@
           "what": "Merge seo/jellyfish-alternative to main and deploy (owner yes required first)",
           "status": "blocked",
           "at": "2026-12-07 05:16 UTC",
+          "output": "waiting on: setup doctor 17/17 + owner yes"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Read-only access + trial checklist pages, attribution FAQs",
+      "owner_words": "Close the largest remaining CiteFox gap clusters: GitHub permission trust and buyer-trial evaluation",
+      "status": "doing",
+      "started": "2026-12-07 05:34 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "identify remaining gaps across all 4 solutions files + blog, not just 1",
+          "status": "done",
+          "at": "2026-12-07 05:34 UTC",
+          "output": "docs/citefox-fixes.md - checked solutions.ts, solutions-compare.ts, solutions-features.ts, solutions-personas.ts, blog/",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "docs/citefox-fixes.md",
+                "sha256": "88042a7e8790f32d70ea3df2829c708439c56e80231244f0c746d18fc971cea8"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 2,
+          "what": "write read-only-github-cost-tool page (largest FAQ cluster: Q15,22,44,56,84,89)",
+          "status": "done",
+          "at": "2026-12-07 05:34 UTC",
+          "output": "GitOps-Frontend commit c0a1c32",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "c0a1c32"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 3,
+          "what": "write github-cost-tool-trial-checklist page (Q25,37,49,57,70)",
+          "status": "done",
+          "at": "2026-12-07 05:34 UTC",
+          "output": "GitOps-Frontend commit c0a1c32",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "c0a1c32"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 4,
+          "what": "add FAQs to github-engineering-cost-attribution: ownership-orphaned (Q9,71,73) and RD capitalization (Q30,72)",
+          "status": "done",
+          "at": "2026-12-07 05:35 UTC",
+          "output": "GitOps-Frontend commit c0a1c32",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "c0a1c32"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 5,
+          "what": "confirmed forecast, inform-optimize-operate, billing-vs-usage-lag, Finout/DoiT/Zylo already covered - no action",
+          "status": "done",
+          "at": "2026-12-07 05:35 UTC",
+          "output": "docs/citefox-fixes.md",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "docs/citefox-fixes.md",
+                "sha256": "88042a7e8790f32d70ea3df2829c708439c56e80231244f0c746d18fc971cea8"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 6,
+          "what": "build check",
+          "status": "done",
+          "at": "2026-12-07 05:35 UTC",
+          "output": "GitOps-Frontend commit c0a1c32 (npm run build: 36 solution pages, 0 errors)",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "c0a1c32"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "8751b18130b1b9d9c565e37416322c614ef00781"
+        },
+        {
+          "n": 7,
+          "what": "preflight gate",
+          "status": "todo",
+          "at": "2026-12-07 05:35 UTC",
+          "output": null
+        },
+        {
+          "n": 8,
+          "what": "growth ready",
+          "status": "todo",
+          "at": "2026-12-07 05:35 UTC",
+          "output": null
+        },
+        {
+          "n": 9,
+          "what": "merge to production",
+          "status": "blocked",
+          "at": "2026-12-07 05:35 UTC",
           "output": "waiting on: setup doctor 17/17 + owner yes"
         }
       ]
