@@ -1,0 +1,13 @@
+date,milestone,scope,metric_name,metric_value,source_tool,status,notes
+2026-11-29,Baseline,"site:finopsaid.com","Google indexed pages (site: query)",0,"Manual search check (docs/2026-11-27-AI-citation-action-plan.md)",VERIFIED,"Baseline recorded before Dec 2026 expansion"
+2026-11-29,Baseline,"Brand query 'FinOpsAid'","Branded search visibility",0,"Manual search check (docs/2026-11-27-AI-citation-action-plan.md)",VERIFIED,"Generic 'FinOps' terms dominated SERP"
+2026-11-29,Baseline,"Tracked buyer queries","AI citations (FinOpsAid)",0,"Manual check (docs/2026-11-27-AI-citation-action-plan.md)",VERIFIED,"Cited competitors: docs.github.com, Torii, Datadog, DoiT, Vantage, Zylo, Langfuse"
+2026-11-30,Baseline,"IndexNow initial submission","URLs submitted (HTTP 200)",68,"scripts/indexnow.mjs (docs/01-project-understanding.md)",VERIFIED,"First full submission on origin/main"
+2026-12-01,Baseline,"origin/main build","Sitemap URL count",69,"growth inventory (inventory/INVENTORY.md)",VERIFIED,"8 marketing + 15 solutions + 46 blog; 22 reading guides noindex"
+2026-12-01,Baseline,"origin/main static crawl","Internal links total",1644,"growth link_graph (research/link-graph-2026-12-01.md)",VERIFIED,"733 body, 408 header, 340 footer, 135 related, 28 breadcrumb"
+2026-12-01,Baseline,"origin/main static crawl","Static-server 404s on SPA app links",141,"growth link_graph (research/link-graph-2026-12-01.md)",VERIFIED,"Links to /overview, /cost, /budgets etc. fail on static dist server without IIS web.config"
+2026-11-17,Baseline,"content/blog/*.md (68 files)","Average human-feel score (0-100)",53.6,"blog-audit-report.md",VERIFIED,"1072 em dashes; 56 identical closing CTAs; author: FinOpsAid on all posts"
+2026-12-04,Baseline,"seo/jellyfish-alternative branch build","Sitemap URL count (pre-release)",109,"GitOps-Frontend/dist/sitemap.xml",VERIFIED,"7 fixed + 1 hub + 33 solutions + 1 blog index + 67 blog (incl. 22 reading guides); /copilot/ is noindex"
+2026-12-04,Baseline,"Google Search Console","Impressions (28d)",NEEDS_CONFIRMATION,"Google Search Console (not connected in growth.json)",NEEDS_CONFIRMATION,"connectors.search_console.on = false"
+2026-12-04,Baseline,"Google Search Console","Clicks (28d)",NEEDS_CONFIRMATION,"Google Search Console (not connected in growth.json)",NEEDS_CONFIRMATION,"connectors.search_console.on = false"
+2026-12-04,Baseline,"GA4 / Clarity","Organic sessions & Setup conversions (28d)",NEEDS_CONFIRMATION,"GA4 / Clarity (not connected locally)",NEEDS_CONFIRMATION,"Requires owner export or connector setup"
