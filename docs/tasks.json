@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-12-10 05:27 UTC",
+  "updated": "2026-12-10 05:45 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -573,6 +573,15 @@
           "output": "waiting on: owner yes (branch seo/audit-h1-titles-meta not pushed)"
         }
       ]
+    },
+    {
+      "id": "T6",
+      "title": "SEO audit workbook: Fix checklist F001-F105",
+      "owner_words": "Work every row of the Fix checklist in the finopsaid.com SEO audit workbook (9 Dec 2026 data): analyse first, then fix what code and content can fix; list what needs the owner",
+      "status": "doing",
+      "started": "2026-12-10 05:45 UTC",
+      "finished": null,
+      "steps": []
     }
   ],
   "questions": []
