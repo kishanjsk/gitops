@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-12-07 05:35 UTC",
+  "updated": "2026-12-10 05:27 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -58,8 +58,8 @@
           "n": 7,
           "what": "A6 Task tracker",
           "status": "done",
-          "at": "2026-11-30 18:41 UTC",
-          "output": "doctor OK: 1 tasks (1 open), 0 open owner questions"
+          "at": "2026-12-07 05:56 UTC",
+          "output": "doctor OK: 4 tasks (4 open), 0 open owner questions"
         },
         {
           "n": 8,
@@ -86,7 +86,7 @@
           "n": 11,
           "what": "A9 Owner journal page current",
           "status": "done",
-          "at": "2026-12-07 04:41 UTC",
+          "at": "2026-12-07 06:00 UTC",
           "output": "doctor OK: journal/owner-journal.html is newer than the steps log and the journal"
         },
         {
@@ -127,9 +127,9 @@
         {
           "n": 17,
           "what": "A15 Work is tracked in a task",
-          "status": "todo",
-          "at": "2026-11-30 18:42 UTC",
-          "output": null
+          "status": "done",
+          "at": "2026-12-07 05:56 UTC",
+          "output": "doctor OK: no unticked work: every changed file belongs to an open task, every done step has proof"
         }
       ]
     },
@@ -483,6 +483,94 @@
           "status": "blocked",
           "at": "2026-12-07 05:35 UTC",
           "output": "waiting on: setup doctor 17/17 + owner yes"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "SEO crawler fixes: one H1, title/description length",
+      "owner_words": "Fix what the SEO crawler flagged site-wide: duplicate H1, over-long titles and descriptions, hub title clash",
+      "status": "doing",
+      "started": "2026-12-10 05:27 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "find the cause of the double H1 (noscript fallback vs server-rendered root)",
+          "status": "done",
+          "at": "2026-12-10 05:27 UTC",
+          "output": "GitOps-Frontend commit 08a507c",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "08a507c"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "523569e4e96c735c1d7197ea0bb694a56f15d10c"
+        },
+        {
+          "n": 2,
+          "what": "demote noscript H1 when #root has one; tighten build limits to 60/160",
+          "status": "done",
+          "at": "2026-12-10 05:27 UTC",
+          "output": "GitOps-Frontend commit 08a507c",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "08a507c"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "523569e4e96c735c1d7197ea0bb694a56f15d10c"
+        },
+        {
+          "n": 3,
+          "what": "shorten 17 titles and 26 descriptions, differentiate the solutions hub title",
+          "status": "done",
+          "at": "2026-12-10 05:27 UTC",
+          "output": "GitOps-Frontend commit 08a507c",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "08a507c"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "523569e4e96c735c1d7197ea0bb694a56f15d10c"
+        },
+        {
+          "n": 4,
+          "what": "rebuild and re-measure all 113 pages: one H1 each, none over limits",
+          "status": "done",
+          "at": "2026-12-10 05:27 UTC",
+          "output": "GitOps-Frontend commit 08a507c",
+          "proof_refs": {
+            "files": [],
+            "commits": [
+              "08a507c"
+            ],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "523569e4e96c735c1d7197ea0bb694a56f15d10c"
+        },
+        {
+          "n": 5,
+          "what": "preflight gate",
+          "status": "todo",
+          "at": "2026-12-10 05:27 UTC",
+          "output": null
+        },
+        {
+          "n": 6,
+          "what": "push and deploy",
+          "status": "blocked",
+          "at": "2026-12-10 05:27 UTC",
+          "output": "waiting on: owner yes (branch seo/audit-h1-titles-meta not pushed)"
         }
       ]
     }
