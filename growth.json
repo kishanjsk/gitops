@@ -350,11 +350,10 @@
   "thin_ok_paths": [],
   "_thin_ok_paths": "Pages that are short by nature (an author page): [{\"glob\": \"*/author/*/\", \"why\": \"an author page lists a bio and posts\"}]. A matching page gets a WARN, not a FAIL, on CNT-01 and JSR-02. An entry without a why is ignored. Default empty: no blanket exception.",
   "indexing": {
-    "provider": "off",
-    "keys_file": "",
-    "key_name": "FRESHLYCITED_API_KEY",
+    "provider": "indexnow",
+    "keys_file": "~/.config/growth/finopsaid.env",
     "max_pages_per_day": 50,
-    "sitemap": ""
+    "sitemap": "https://finopsaid.com/sitemap.xml"
   },
   "_indexing": "After a page is live, growth index <urls> sends it to the provider: freshlycited (FreshlyCited, paid credits, smart mode), indexnow (free; Bing and others, not Google) or manual (prints the Search Console steps). off = nothing is sent. The key lives in keys_file (outside git), never here. max_pages_per_day is a hard cap.",
   "features_dropped": {
