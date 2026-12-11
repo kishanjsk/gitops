@@ -201,6 +201,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="YouTube category ID (default: 22 = People & Blogs; 27 = Education; 28 = Science & Tech).",
     )
     parser.add_argument(
+        "--language",
+        default="",
+        help="Optional ISO 639-1 language code for defaultLanguage and defaultAudioLanguage (e.g. 'en').",
+    )
+    parser.add_argument(
+        "--thumbnail",
+        type=Path,
+        help="Optional path to custom thumbnail image (.png or .jpg, max 2 MB).",
+    )
+    parser.add_argument(
+        "--video-id",
+        help="Existing YouTube video ID to attach --thumbnail to without uploading a new video.",
+    )
+    parser.add_argument(
         "--privacy",
         choices=["private", "unlisted", "public"],
         default="private",
@@ -225,6 +239,17 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def upload_thumbnail(youtube: Any, video_id: str, thumbnail_path: Path) -> None:
+    """Upload a custom thumbnail for an existing YouTube video ID."""
+    print(f"Uploading thumbnail '{thumbnail_path.name}'...")
+    thumb_media = MediaFileUpload(str(thumbnail_path))
+    youtube.thumbnails().set(
+        videoId=video_id,
+        media_body=thumb_media,
+    ).execute()
+    print("Thumbnail uploaded!")
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
@@ -242,10 +267,34 @@ def main() -> int:
             print(f"Authentication failed: {exc}", file=sys.stderr)
             return 1
 
+    if args.thumbnail:
+        if not args.thumbnail.is_file():
+            parser.error(f"Thumbnail file not found: {args.thumbnail}")
+        if args.thumbnail.stat().st_size > 2 * 1024 * 1024:
+            parser.error(f"Thumbnail exceeds YouTube's 2 MB limit: {args.thumbnail}")
+
+    if args.video_id:
+        if not args.thumbnail:
+            parser.error("--thumbnail is required when --video-id is set.")
+        try:
+            youtube = get_youtube_service(
+                args.client_secrets,
+                args.token_file,
+                open_browser=not args.no_browser,
+            )
+            upload_thumbnail(youtube, args.video_id, args.thumbnail)
+            return 0
+        except HttpError as exc:
+            print(f"Thumbnail upload failed: {format_http_error(exc)}", file=sys.stderr)
+            return 1
+        except Exception as exc:
+            print(f"Thumbnail upload failed: {exc}", file=sys.stderr)
+            return 1
+
     if not args.file:
-        parser.error("--file is required unless --auth-only is set.")
+        parser.error("--file is required unless --auth-only or --video-id is set.")
     if not args.title:
-        parser.error("--title is required unless --auth-only is set.")
+        parser.error("--title is required unless --auth-only or --video-id is set.")
     if not args.file.is_file():
         parser.error(f"Video file not found: {args.file}")
     if len(args.title) > 100:
@@ -275,6 +324,9 @@ def main() -> int:
         "description": description,
         "categoryId": args.category_id,
     }
+    if args.language:
+        snippet_body["defaultLanguage"] = args.language
+        snippet_body["defaultAudioLanguage"] = args.language
     if tags:
         snippet_body["tags"] = tags
 
@@ -315,6 +367,17 @@ def main() -> int:
     print(f"Studio URL: https://studio.youtube.com/video/{video_id}/edit")
     if args.publish_at:
         print(f"Scheduled:  {args.publish_at} (privacyStatus=private until publishAt)")
+
+    if args.thumbnail:
+        try:
+            upload_thumbnail(youtube, video_id, args.thumbnail)
+        except HttpError as exc:
+            print(
+                f"Video uploaded (ID: {video_id}), but thumbnail upload failed: {format_http_error(exc)}",
+                file=sys.stderr,
+            )
+            return 1
+
     return 0
 
 
