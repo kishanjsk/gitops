@@ -2,7 +2,7 @@
   "project": "FinOpsAid",
   "site": "https://finopsaid.com",
   "about": "Tasks and steps of this project, kept by `growth tasks`. One task per job; its steps are the playbook's steps, ticked with proof. Open questions for the owner are kept here too.",
-  "updated": "2026-12-10 05:45 UTC",
+  "updated": "2026-12-17 18:41 UTC",
   "tasks": [
     {
       "id": "T1",
@@ -58,22 +58,22 @@
           "n": 7,
           "what": "A6 Task tracker",
           "status": "done",
-          "at": "2026-12-07 05:56 UTC",
-          "output": "doctor OK: 4 tasks (4 open), 0 open owner questions"
+          "at": "2026-12-17 18:21 UTC",
+          "output": "doctor OK: 6 tasks (6 open), 0 open owner questions"
         },
         {
           "n": 8,
           "what": "A7 Full site inventory",
-          "status": "done",
-          "at": "2026-12-01 06:32 UTC",
-          "output": "doctor OK: 69 live pages vs 69 in the sitemap; built 2026-12-01 06:31 UTC"
+          "status": "todo",
+          "at": "2026-12-17 18:21 UTC",
+          "output": null
         },
         {
           "n": 9,
           "what": "A7b Site link graph",
-          "status": "done",
-          "at": "2026-12-07 04:41 UTC",
-          "output": "doctor OK: link-graph.db: 1644 links, 5 day(s) old"
+          "status": "todo",
+          "at": "2026-12-17 18:21 UTC",
+          "output": null
         },
         {
           "n": 10,
@@ -85,9 +85,9 @@
         {
           "n": 11,
           "what": "A9 Owner journal page current",
-          "status": "done",
-          "at": "2026-12-07 06:00 UTC",
-          "output": "doctor OK: journal/owner-journal.html is newer than the steps log and the journal"
+          "status": "todo",
+          "at": "2026-12-17 18:21 UTC",
+          "output": null
         },
         {
           "n": 12,
@@ -127,9 +127,9 @@
         {
           "n": 17,
           "what": "A15 Work is tracked in a task",
-          "status": "done",
-          "at": "2026-12-07 05:56 UTC",
-          "output": "doctor OK: no unticked work: every changed file belongs to an open task, every done step has proof"
+          "status": "todo",
+          "at": "2026-12-17 18:21 UTC",
+          "output": null
         }
       ]
     },
@@ -582,6 +582,184 @@
       "started": "2026-12-10 05:45 UTC",
       "finished": null,
       "steps": []
+    },
+    {
+      "id": "T7",
+      "title": "Fix: per-org pricing FAQ on github-copilot-spend-analytics",
+      "owner_words": "CiteFox fix brief 2026-12-17: add per-org pricing clarity to the FAQ on /solutions/github-copilot-spend-analytics/",
+      "status": "waiting-owner",
+      "started": "2026-12-17 18:24 UTC",
+      "finished": null,
+      "steps": [
+        {
+          "n": 1,
+          "what": "Snapshot the page before edit",
+          "status": "blocked",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "WSL cannot reach Windows vite preview on localhost:5174 (network gap); page shown unchanged from before/after in dist/solutions/github-copilot-spend-analytics/index.html"
+        },
+        {
+          "n": 2,
+          "what": "Verify the claim against the live pricing page, not CiteFox wording alone",
+          "status": "done",
+          "at": "2026-12-17 18:24 UTC",
+          "output": "src/pages/Pricing.tsx FAQ: per-org, not per-developer, confirmed true",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "src/pages/Pricing.tsx",
+                "sha256": "4557b8eba715df9c0de002ecff93ac361808aa28e83e98005ee4116a6a7612a7"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 3,
+          "what": "Branch fix/copilot-spend-analytics-org-pricing-faq",
+          "status": "done",
+          "at": "2026-12-17 18:40 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 4,
+          "what": "Add one FAQ to github-copilot-spend-analytics in solutions.ts, reusing the pricing page wording",
+          "status": "done",
+          "at": "2026-12-17 18:40 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 5,
+          "what": "Set updated date on the page content",
+          "status": "done",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 6,
+          "what": "Build check: npm run build clean",
+          "status": "done",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 7,
+          "what": "Pre-flight gate (growth preflight)",
+          "status": "blocked",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "WSL cannot reach Windows vite preview on localhost:5174 (network gap)"
+        },
+        {
+          "n": 8,
+          "what": "growth ready must say READY before owner sees the URL",
+          "status": "todo",
+          "at": "2026-12-17 18:24 UTC",
+          "output": null
+        },
+        {
+          "n": 9,
+          "what": "Merge to main and deploy (owner yes required first)",
+          "status": "todo",
+          "at": "2026-12-17 18:24 UTC",
+          "output": null
+        },
+        {
+          "n": 10,
+          "what": "Add one FAQ to github-copilot-spend-analytics in solutions.ts, reusing the pricing page wording",
+          "status": "done",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 11,
+          "what": "Set updated date on the page content",
+          "status": "done",
+          "at": "2026-12-17 18:41 UTC",
+          "output": "GitOps-Frontend/src/content/solutions.ts",
+          "proof_refs": {
+            "files": [
+              {
+                "path": "GitOps-Frontend/src/content/solutions.ts",
+                "sha256": "87c3d4fe101ea663c09e61acaa92c96ee6c9f3a8c0ca8fea4db12599eff6f684"
+              }
+            ],
+            "commits": [],
+            "journal": [],
+            "urls": []
+          },
+          "last_checked_commit": "bc0dab4759539ac34a0c21e7efb85e26081b8240"
+        },
+        {
+          "n": 12,
+          "what": "Pre-flight gate (growth preflight)",
+          "status": "blocked",
+          "at": "2026-12-17 18:40 UTC",
+          "output": "WSL cannot reach the Windows vite preview port (localhost:5174) from this machine; same network gap blocked page_snapshot too"
+        }
+      ]
     }
   ],
   "questions": []

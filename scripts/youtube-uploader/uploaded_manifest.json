@@ -578,5 +578,55 @@
       "uploaded_at": "2026-12-12T05:06:08.998951+00:00",
       "scheduled_publish_at": "2027-03-05T14:30:00Z"
     }
+  },
+  "playlists": {
+    "Copilot & AI spend": {
+      "playlist_id": "PLe-o3qi0qbok",
+      "url": "https://www.youtube.com/playlist?list=PLe-o3qi0qbok",
+      "studio_url": "https://studio.youtube.com/playlist/PLe-o3qi0qbok/videos",
+      "video_ids": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "item_count": 14
+    },
+    "Actions & CI cost": {
+      "playlist_id": "PLZMAkN1tvIpE",
+      "url": "https://www.youtube.com/playlist?list=PLZMAkN1tvIpE",
+      "studio_url": "https://studio.youtube.com/playlist/PLZMAkN1tvIpE/videos",
+      "video_ids": [
+        "V15",
+        "V16",
+        "V17",
+        "V18"
+      ],
+      "item_count": 4
+    },
+    "The FinOps practice": {
+      "playlist_id": "PLCZCVB8HVOac",
+      "url": "https://www.youtube.com/playlist?list=PLCZCVB8HVOac",
+      "studio_url": "https://studio.youtube.com/playlist/PLCZCVB8HVOac/videos",
+      "video_ids": [
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24"
+      ],
+      "item_count": 6
+    }
   }
 }
